@@ -1,0 +1,152 @@
+{
+  "assessment_id": "93d2586d-69b1-4a0d-bcdc-3e64a4797c28",
+  "mode": "generated_advisory",
+  "synthesis": {
+    "schema_version": "architect_synthesis.v2",
+    "supplied_facts": {
+      "industry": "Retail",
+      "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+      "objectives": "Reduce manual work involved in sending invoice reminders.",
+      "available_data": "Invoice dates, payment status and customer email addresses. The availability of explicit due dates or payment terms has not been verified.",
+      "constraints": "",
+      "verification": "user_supplied_unverified"
+    },
+    "granite_findings": {
+      "source": "watsonx.ai",
+      "model_id": "ibm/granite-4-h-small",
+      "invocation_id": "faf4121d-adae-4bc5-b1e7-beabb6abdb89",
+      "recommended_approach": "deterministic_automation",
+      "feasibility": "feasible",
+      "references": [
+        {
+          "field": "recommended_approach",
+          "index": null
+        },
+        {
+          "field": "feasibility",
+          "index": null
+        },
+        {
+          "field": "rationale",
+          "index": null
+        }
+      ]
+    },
+    "recommendation": {
+      "approach": "deterministic_automation",
+      "feasibility": "conditionally_feasible",
+      "rationale": "Automating the overdue reminder process is straightforward with rule‑based logic using existing invoice, payment, and contact data. Feasibility is conditional on confirming the presence of due dates or payment terms, ensuring reliable email delivery instrumentation, and verifying infrastructure compatibility.",
+      "conditions": [
+        "Explicit due dates or payment terms must be available or derivable for each invoice.",
+        "Email sending service must provide reliable delivery status (e.g., bounce handling).",
+        "Scheduling infrastructure (cron, task queue) must be compatible with the organization's IT environment."
+      ],
+      "tool_disagreements": [
+        "Granite marked the solution as fully feasible, but without verified due dates or payment terms the approach remains conditionally feasible.",
+        "Granite omitted explicit mention of required operational safeguards; these are added to ensure safe deployment."
+      ],
+      "delivery_estimate": null,
+      "pilot_size": null,
+      "execution_schedule": null
+    },
+    "proposed_requirements": [
+      {
+        "description": "Access to a structured data store containing invoice dates, payment status, customer email addresses, and due dates or payment terms.",
+        "verification": "proposed_unverified"
+      },
+      {
+        "description": "Scheduling mechanism (e.g., cron, task queue) to trigger the reminder workflow at appropriate intervals.",
+        "verification": "proposed_unverified"
+      },
+      {
+        "description": "Email delivery service with bounce and delivery receipt capabilities.",
+        "verification": "proposed_unverified"
+      }
+    ],
+    "assumptions": [
+      "Overdue rule is a fixed 7‑day period after the due date.",
+      "Customer email addresses are accurate and consented for email reminders.",
+      "No regulatory constraints prevent automated invoice reminder emails."
+    ],
+    "missing_information": [
+      "Explicit due dates or payment terms in the invoice data",
+      "Existing IT infrastructure and compatibility with automation tools",
+      "Volume of invoices and expected growth rate",
+      "Timezone settings for due dates and reminder scheduling",
+      "Communication policy regarding frequency and content of reminder emails"
+    ],
+    "operational_safeguards": [
+      {
+        "kind": "payment_reconciliation",
+        "proposal": "Before sending a reminder, verify the current payment status to avoid notifying already paid invoices.",
+        "verification": "proposed_unverified"
+      },
+      {
+        "kind": "duplicate_prevention",
+        "proposal": "Ensure only one reminder is sent per invoice per overdue event, tracking sent reminders in a log.",
+        "verification": "proposed_unverified"
+      },
+      {
+        "kind": "bounded_retries",
+        "proposal": "Implement limited retry attempts for failed email sends, with back‑off and escalation after retries.",
+        "verification": "proposed_unverified"
+      },
+      {
+        "kind": "failure_handling",
+        "proposal": "Record any email delivery failures and route them to a manual review queue for follow‑up.",
+        "verification": "proposed_unverified"
+      }
+    ],
+    "kpis": [
+      {
+        "name": "Automation coverage",
+        "definition": "Percentage of overdue invoices for which a reminder is sent automatically.",
+        "target": null,
+        "alert_threshold": null
+      },
+      {
+        "name": "Reminder latency",
+        "definition": "Time elapsed between invoice becoming overdue and reminder email being sent.",
+        "target": null,
+        "alert_threshold": null
+      },
+      {
+        "name": "Email delivery error rate",
+        "definition": "Proportion of reminder emails that bounce or fail delivery.",
+        "target": null,
+        "alert_threshold": null
+      }
+    ],
+    "limitations": [
+      "Solution assumes a uniform 7‑day overdue rule; changes require rule updates.",
+      "Does not handle complex dispute or exception cases without additional logic.",
+      "Relies on data quality; missing or inaccurate email addresses will affect effectiveness."
+    ]
+  },
+  "validation": {
+    "schema": "passed",
+    "intake_match": "passed",
+    "independent_tool_evidence": "provider_run_steps_collected",
+    "strict_source_policy_acceptance": "passed_invoice_reminders"
+  },
+  "tool_execution": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "faf4121d-adae-4bc5-b1e7-beabb6abdb89",
+    "reported_tool_latency_ms": 7252
+  },
+  "runtime": {
+    "agent_name": "Untitled_Agent_1_8781x2",
+    "run_id": "80cce62f-69b9-476d-8fe5-13c44c074e04",
+    "trace_id": "be10966bce930941a28979ff93360aa7",
+    "thread_id": "dc7d2003-1143-4565-9091-179c37a9e29b",
+    "elapsed_ms": 14652,
+    "environment": "provider_default_not_independently_verified"
+  },
+  "review_notes": [
+    "Generated advice requires human review and confirmation with the client.",
+    "Schema and intake matching do not verify tool execution, source truth, or semantic accuracy.",
+    "Actual same-run tool arguments/output were collected from the provider and matched against intake and architect findings.",
+    "This advisory is not an accepted consolidated multi-agent report or a readiness score."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "risk_analysis.v1",
+  "risk_assessment": {
+    "overall_risk": "unknown",
+    "rationale": "The proposal involves deterministic automation of overdue‑invoice reminders but critical data (due‑date fields and payment‑term rules) are unconfirmed, and privacy, audit and regulatory considerations are only described at a high level. Without verified evidence of data availability, control implementation, or compliance review, the magnitude of residual risk cannot be established.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "original_intake/available_data",
+        "observation": "Invoice dates, payment status and customer email addresses are available; actual due‑date fields and payment‑term rules have not been confirmed."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "business_analysis/requirements",
+        "observation": "Human review before send and audit trail are required."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "architect_synthesis/key_conditions",
+        "observation": "Confirm due‑date fields, validate payment‑term rules, include human review step, ensure regulatory compliance."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Missing due‑date data may cause reminders to be sent at incorrect times, leading to premature or missed notifications.",
+        "severity": "high",
+        "mitigation": "Require definitive confirmation of due‑date field existence and accurate payment‑term rule extraction before automation is enabled; fall back to manual process if unavailable.",
+        "proposed_owner": "Finance data owner"
+      },
+      {
+        "risk": "Incorrect calculation of overdue status could result in regulatory non‑compliance (e.g., unfair debt collection practices).",
+        "severity": "medium",
+        "mitigation": "Implement validation rules against statutory grace periods and maintain a compliance review checkpoint before deployment.",
+        "proposed_owner": "Legal/compliance lead"
+      },
+      {
+        "risk": "Customer email addresses are personally identifiable information (PII); automated emailing introduces privacy exposure risk.",
+        "severity": "medium",
+        "mitigation": "Encrypt email data at rest, enforce access controls, and include consent verification in the workflow; log each send for audit.",
+        "proposed_owner": "Information security officer"
+      },
+      {
+        "risk": "Human oversight step may be bypassed or insufficiently documented, reducing auditability.",
+        "severity": "medium",
+        "mitigation": "Design a mandatory approval UI that records reviewer identity, timestamp, and decision; integrate with audit logging system.",
+        "proposed_owner": "IT operations manager"
+      },
+      {
+        "risk": "System failures (e.g., dispatch API errors, bounce backs) could leave customers without reminder or generate duplicate emails.",
+        "severity": "low",
+        "mitigation": "Implement retry logic with bounded attempts, distinguish initial dispatch failures from post‑acceptance bounces, and define escalation procedures for repeated failures.",
+        "proposed_owner": "Application support team"
+      }
+    ],
+    "human_oversight": [
+      "Require a designated accounts‑receivable staff member to review the generated reminder list before send.",
+      "Log reviewer identity, timestamp, and any modifications made to the recipient list.",
+      "Periodically audit a sample of sent reminders against the audit trail to verify compliance."
+    ],
+    "governance_recommendations": [
+      "Conduct a data inventory to verify existence, accuracy, and ownership of due‑date fields and payment‑term rules.",
+      "Create a documented policy for email communications that includes consent, opt‑out handling, and retention periods.",
+      "Establish a formal incident response playbook for email dispatch failures and privacy breaches.",
+      "Define SLA metrics for the automation (e.g., % of reminders sent on schedule, false‑positive rate).",
+      "Perform a limited pilot with a controlled subset of invoices to validate timing logic and human‑review workflow before full rollout."
+    ],
+    "formal_compliance_assessment": "not_performed"
+  },
+  "risk_manageability": {
+    "score": null,
+    "justification": "No verifiable non‑model evidence (e.g., system records, documented test results) confirms that the required due‑date data, control implementations, or human‑review mechanisms are in place. Consequently a numeric readiness anchor cannot be assigned.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "architect_synthesis/key_conditions",
+        "observation": "Conditional feasibility due to missing due‑date data; recommends confirmation of due‑date fields and payment‑term rules."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "business_analysis/requirements",
+        "observation": "Human review before send and audit trail are required."
+      }
+    ],
+    "missing_information": [
+      "Verified existence and format of due‑date fields in the invoicing system.",
+      "Documented payment‑term rule definitions and their mapping to due dates.",
+      "Evidence of implemented human‑review UI and audit‑log integration.",
+      "Results of any pilot or test runs demonstrating correct timing of reminders.",
+      "Defined calculation rule (e.g., issue date + term days = due date) and time‑zone handling.",
+      "Policy for handling partial payments or disputes prior to reminder generation."
+    ]
+  },
+  "assumptions": [
+    "The invoice issue date, payment status, and customer email fields are reliably accessible to the automation.",
+    "Stakeholders will provide the missing due‑date and payment‑term information before any production deployment.",
+    "Human oversight will be enforced through a separate approval interface rather than relying on implicit checks."
+  ],
+  "missing_information": [
+    "Confirmed technical schema for due‑date fields and any related business rules.",
+    "Evidence of data protection measures for customer email addresses.",
+    "Details of the intended audit‑trail storage mechanism and retention policy."
+  ],
+  "limitations": [
+    "All evidence is based on user statements; no system records or independent verification were provided.",
+    "The analysis cannot assess actual model or algorithm performance because the approach is deterministic.",
+    "Regulatory impact is inferred from generic industry practice; specific jurisdictional requirements were not supplied."
+  ]
+}

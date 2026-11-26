@@ -1,0 +1,48 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "User supplied tool arguments/output and architect JSON labelled Reason, in the ongoing draft-test workflow. No independent inference or execution trace retrieval was performed.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_draft_structured_02_tool.json",
+  "response_file": "evaluation/results/retail_invoice_draft_structured_02_response.json",
+  "tool_evidence_sha256": "4c615bc8980d07d6ee5c46ce445aa2a0bd249f8a609bfa4743d8188b6e33f1ae",
+  "response_sha256": "1e1244b63b07831a0198f504999fa7030ff3ea171fed2660ce17f183c12cf37c",
+  "model_id": "ibm/granite-4-h-small",
+  "invocation_id": "6e3a4a01-5950-4061-83f4-570f9e75dd7f",
+  "reported_tool_latency_ms": 4256,
+  "validation": {
+    "actual_input_hosted_schema": "passed",
+    "tool_assessment_hosted_schema": "passed",
+    "v1_synthesis_schema": "passed",
+    "supplied_facts_match": true,
+    "source_metadata_and_tool_conclusions_match": true,
+    "validator_result": "rejected: tool_quote_mismatch",
+    "mismatched_quote_fields": [
+      "data_requirements"
+    ],
+    "independently_checked_after_first_failure": {
+      "due_date_payment_terms_and_timezone_confirmations": "present",
+      "four_invoice_safeguards": "present",
+      "numeric_retry_literal": "absent",
+      "generic_quantified_choice_matches": "none",
+      "structured_numeric_choices": "all null, enforced by v1 schema"
+    }
+  },
+  "human_review": {
+    "status": "not accepted",
+    "remaining_source_issue": "Data-requirements quote joins three actual list items; source wording is faithful but violates v1 single-item quotation boundaries.",
+    "measurement_issue": "Inbox-delivery success is proposed without a measurement source. Provider acceptance or absent bounces alone do not establish inbox placement. Clarify instrumentation or use provider acceptance rate.",
+    "other_caveats": "Implementation effort is unverified; implemented quickly should remain a tentative expectation, not an established delivery claim. Granite still overstates input sufficiency; the architect now lists due-date/terms confirmation."
+  },
+  "local_follow_up": {
+    "new_contract": "architect_synthesis.v2",
+    "change": "Replace model-copied quotations with validated field/index references. Python resolves exact text from the retained tool record as derived evidence, without mutating model output.",
+    "legacy_behavior": "v1 validation retained; archived v1 records are neither converted nor repaired and still fail their original citation rules.",
+    "backend_tests_passed": 82,
+    "synthetic_v2_cli": "passed",
+    "schema_sync_and_adk_validation": "passed",
+    "v2_remote_import_performed": false,
+    "v2_model_behavior_verified": false
+  },
+  "live_deployment_verified": false,
+  "live_tool_execution_verified": false,
+  "next_step": "Inspect/reconcile remote edits, import the v2 YAML, then perform one authorized fresh draft test with a prompt requesting architect_synthesis.v2. Save actual input/output/response and run the validator plus human review before live deployment."
+}

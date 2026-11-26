@@ -1,0 +1,360 @@
+{
+  "$defs": {
+    "AiValueAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "ai_advantage_identified",
+            "prefer_simpler_automation",
+            "no_change_recommended",
+            "insufficient_information"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "rationale"
+      ],
+      "title": "AiValueAssessment",
+      "type": "object"
+    },
+    "BusinessAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "problem_summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Problem Summary",
+          "type": "string"
+        },
+        "objectives": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "stakeholders": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Stakeholders",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "expected_benefits": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Expected Benefits",
+          "type": "array"
+        },
+        "business_kpis": {
+          "items": {
+            "$ref": "#/$defs/CandidateKpi"
+          },
+          "maxItems": 8,
+          "title": "Business Kpis",
+          "type": "array"
+        },
+        "ai_value_assessment": {
+          "$ref": "#/$defs/AiValueAssessment"
+        }
+      },
+      "required": [
+        "problem_summary",
+        "objectives",
+        "stakeholders",
+        "requirements",
+        "expected_benefits",
+        "business_kpis",
+        "ai_value_assessment"
+      ],
+      "title": "BusinessAnalysis",
+      "type": "object"
+    },
+    "CandidateKpi": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "definition": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Definition",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "null"
+        },
+        "alert_threshold": {
+          "title": "Alert Threshold",
+          "type": "null"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "target",
+        "alert_threshold"
+      ],
+      "title": "CandidateKpi",
+      "type": "object"
+    },
+    "DimensionAssessment": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "type": "null"
+            },
+            "justification": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Justification",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/ReadinessEvidence"
+              },
+              "maxItems": 8,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "missing_information": {
+              "items": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Missing Information",
+              "type": "array"
+            }
+          },
+          "required": [
+            "score",
+            "justification",
+            "evidence",
+            "missing_information"
+          ],
+          "title": "DimensionAssessment",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100
+              ],
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "justification": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Justification",
+              "type": "string"
+            },
+            "evidence": {
+              "contains": {
+                "properties": {
+                  "source_kind": {
+                    "enum": [
+                      "user_statement",
+                      "document",
+                      "system_record"
+                    ]
+                  }
+                },
+                "required": [
+                  "source_kind"
+                ],
+                "type": "object"
+              },
+              "items": {
+                "$ref": "#/$defs/ReadinessEvidence"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "missing_information": {
+              "items": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 0,
+              "title": "Missing Information",
+              "type": "array"
+            }
+          },
+          "required": [
+            "score",
+            "justification",
+            "evidence",
+            "missing_information"
+          ],
+          "title": "DimensionAssessment",
+          "type": "object"
+        }
+      ],
+      "title": "DimensionAssessment"
+    },
+    "ReadinessEvidence": {
+      "additionalProperties": false,
+      "description": "Caller assertions, not retrieved or authenticated source records.",
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "user_statement",
+            "document",
+            "system_record",
+            "model_output"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_kind",
+        "reference",
+        "observation"
+      ],
+      "title": "ReadinessEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "business_analysis.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "business_analysis": {
+      "$ref": "#/$defs/BusinessAnalysis"
+    },
+    "business_value": {
+      "$ref": "#/$defs/DimensionAssessment"
+    },
+    "organizational_readiness": {
+      "$ref": "#/$defs/DimensionAssessment"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "business_analysis",
+    "business_value",
+    "organizational_readiness",
+    "assumptions",
+    "missing_information",
+    "limitations"
+  ],
+  "title": "BusinessAnalystContribution",
+  "type": "object"
+}

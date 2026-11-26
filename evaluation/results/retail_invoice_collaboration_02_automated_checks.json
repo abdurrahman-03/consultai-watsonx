@@ -1,0 +1,25 @@
+{
+  "trace_id": "2f281f460f84a801a1b07638f79464fe",
+  "run_timestamp_utc": "2026-11-25T20:09:23.821Z",
+  "children": {
+    "business": "passed",
+    "risk": "invalid_collaboration_schema",
+    "architect": "passed"
+  },
+  "prompt_markers": {
+    "lead_clarification_marker_present": true,
+    "risk_clarification_marker_present": true
+  },
+  "lead_schema": [
+    {
+      "location": [
+        "readiness_input",
+        "dimensions",
+        "risk_manageability"
+      ],
+      "type": "value_error"
+    }
+  ],
+  "full_acceptance": "rejected",
+  "rejection_code": "invalid_collaboration_schema"
+}

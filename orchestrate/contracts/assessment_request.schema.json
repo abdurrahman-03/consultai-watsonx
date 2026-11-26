@@ -1,0 +1,182 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "assessment_request.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "industry": {
+      "enum": [
+        "Energy and Utilities",
+        "Banking and Finance",
+        "Healthcare",
+        "Retail",
+        "Manufacturing",
+        "Government",
+        "IT",
+        "Logistics",
+        "Other"
+      ],
+      "title": "Industry",
+      "type": "string"
+    },
+    "business_problem": {
+      "maxLength": 6000,
+      "minLength": 10,
+      "pattern": "\\S",
+      "title": "Business Problem",
+      "type": "string"
+    },
+    "desired_outcome": {
+      "maxLength": 3000,
+      "minLength": 3,
+      "pattern": "\\S",
+      "title": "Desired Outcome",
+      "type": "string"
+    },
+    "organization_size": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Organization Size"
+    },
+    "existing_technology": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Existing Technology"
+    },
+    "available_data": {
+      "anyOf": [
+        {
+          "maxLength": 5000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Available Data"
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget"
+    },
+    "timeline": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timeline"
+    },
+    "regulatory_considerations": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Regulatory Considerations"
+    },
+    "current_operational_challenges": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Current Operational Challenges"
+    },
+    "constraints": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Constraints"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "schema_version",
+    "industry",
+    "business_problem",
+    "desired_outcome"
+  ],
+  "title": "AssessmentRequest",
+  "type": "object"
+}

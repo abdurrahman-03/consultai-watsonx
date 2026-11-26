@@ -1,0 +1,25 @@
+{
+  "provenance": "Derived offline by Python from retained user-supplied tool evidence; not model output, independent IBM execution, or an IBM trace.",
+  "recorded_date": "2026-11-25",
+  "tool_evidence_file": "evaluation/results/retail_invoice_draft_v2_01_tool.json",
+  "response_file": "evaluation/results/retail_invoice_draft_v2_01_response.json",
+  "invocation_id": "0e71293e-b960-4e3d-8d96-bbb5cd2781fc",
+  "model_id": "ibm/granite-4-h-small",
+  "references": [
+    {
+      "field": "rationale",
+      "index": null,
+      "quote": "The problem involves a simple, rule-based workflow that can be automated using deterministic logic without requiring machine learning or AI. The available data (invoice dates, payment status, customer emails) is sufficient to trigger and personalize the emails programmatically."
+    },
+    {
+      "field": "data_requirements",
+      "index": 0,
+      "quote": "Invoice data with due dates and payment status"
+    },
+    {
+      "field": "missing_information",
+      "index": 0,
+      "quote": "Specific business rules for email content and timing"
+    }
+  ]
+}

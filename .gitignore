@@ -1,0 +1,31 @@
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+!.env.*.example
+.DS_Store
+.tools/
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+*.tsbuildinfo
+
+# Personal working documents stay local.
+/Muhammad_Abdurrahman_CV_IBM_Data_AI.md
+/ConsultAI_Codex_Master_Prompt.md
+/PROJECT_PLAN.md
+/docs/portfolio.md
+/private/
+
+# Private captures, editor settings and runtime logs.
+.idea/
+.vscode/
+*.log
+coverage.xml

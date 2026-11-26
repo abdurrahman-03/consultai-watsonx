@@ -1,0 +1,74 @@
+{
+  "evidence": {
+    "source": "User-provided actual tool arguments and output supplied in chat",
+    "recorded_date": "2026-11-25",
+    "scenario": "synthetic overdue-invoice reminder; first supplied v2 draft",
+    "environment": "draft preview, based on the ongoing user-run workflow; not independently verified",
+    "independently_reexecuted": false,
+    "final_agent_response_file": "evaluation/results/retail_invoice_draft_v2_01_response.json",
+    "live_deployment_verified": false
+  },
+  "input": {
+    "industry": "Retail",
+    "objectives": "reducing manual work",
+    "constraints": "",
+    "available_data": "invoice dates, payment status, customer emails",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue"
+  },
+  "output": {
+    "assessment": {
+      "architecture_components": [
+        "Database or data warehouse to store invoice and customer data",
+        "Automation script or workflow engine to process data and send emails",
+        "Email service API (e.g., SMTP, SendGrid) for sending emails"
+      ],
+      "assumptions": [
+        "Invoice and customer data is accurate and up-to-date",
+        "Business rules for sending reminders are well-defined",
+        "Email service API is available and reliable"
+      ],
+      "data_requirements": [
+        "Invoice data with due dates and payment status",
+        "Customer contact information (email addresses)",
+        "Business rules for when to send the overdue reminder (e.g., 7 days after due date)"
+      ],
+      "feasibility": "feasible",
+      "implementation_steps": [
+        "Extract invoice and customer data from source systems",
+        "Develop script/workflow to identify overdue invoices",
+        "Implement email composition logic using customer data",
+        "Integrate with email service API to send emails",
+        "Schedule the automation to run daily/weekly",
+        "Test with sample data and refine logic",
+        "Deploy to production and monitor performance"
+      ],
+      "limitations": [
+        "Does not handle complex scenarios like partial payments or disputes",
+        "Limited personalization beyond basic customer data",
+        "Requires ongoing maintenance as business rules evolve"
+      ],
+      "missing_information": [
+        "Specific business rules for email content and timing",
+        "Existing IT infrastructure and integration capabilities",
+        "Compliance requirements for email communications"
+      ],
+      "rationale": "The problem involves a simple, rule-based workflow that can be automated using deterministic logic without requiring machine learning or AI. The available data (invoice dates, payment status, customer emails) is sufficient to trigger and personalize the emails programmatically.",
+      "recommended_approach": "deterministic_automation",
+      "risks": [
+        "Data quality issues leading to incorrect email recipients or content",
+        "Compliance concerns with email content and frequency",
+        "System failures causing missed reminders"
+      ],
+      "technical_kpis": [
+        "Automation coverage: % of overdue invoices automatically emailed",
+        "Email delivery success rate: % of emails successfully delivered",
+        "Manual effort reduction: hours saved per week/month"
+      ]
+    },
+    "invocation_id": "0e71293e-b960-4e3d-8d96-bbb5cd2781fc",
+    "latency_ms": 5350,
+    "model_id": "ibm/granite-4-h-small",
+    "source": "watsonx.ai",
+    "status": "success"
+  }
+}

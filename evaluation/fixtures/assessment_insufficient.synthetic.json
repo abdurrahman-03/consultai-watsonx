@@ -1,0 +1,60 @@
+{
+  "provenance": "Entirely synthetic contract fixture. No IBM execution, client assessment or readiness scores.",
+  "request": {
+    "schema_version": "assessment_request.v1",
+    "industry": "Other",
+    "business_problem": "We want to improve our internal work but have not identified the workflow or available information.",
+    "desired_outcome": "Identify a useful improvement opportunity."
+  },
+  "draft": {
+    "schema_version": "consulting_draft.v1",
+    "executive_summary": "Begin with discovery. The workflow, value, inputs, constraints and accountable owners are not established.",
+    "business_analysis": {
+      "problem_summary": "The business has expressed a broad improvement objective without a specific workflow.",
+      "objectives": ["Identify a concrete problem and a measurable desired outcome."],
+      "stakeholders": [],
+      "requirements": [],
+      "expected_benefits": [],
+      "business_kpis": [],
+      "ai_value_assessment": {"decision": "insufficient_information", "rationale": "There is no basis yet to compare AI with simpler changes."}
+    },
+    "readiness_input": {
+      "schema_version": "readiness_input.v1",
+      "dimensions": {
+        "business_value": {"score": null, "justification": "A specific problem and value case are missing.", "evidence": [], "missing_information": ["Identify the workflow, problem scale and desired outcome measure."]},
+        "data_readiness": {"score": null, "justification": "Required inputs and access are unknown.", "evidence": [], "missing_information": ["Identify relevant data, usage rights, quality and ownership."]},
+        "technical_feasibility": {"score": null, "justification": "Capabilities and integration constraints are unknown.", "evidence": [], "missing_information": ["Identify existing systems, interfaces and technical constraints."]},
+        "organizational_readiness": {"score": null, "justification": "Accountability and adoption arrangements are unknown.", "evidence": [], "missing_information": ["Identify a sponsor, delivery owner and available capacity."]},
+        "risk_manageability": {"score": null, "justification": "The scope is insufficient to identify and assess controls.", "evidence": [], "missing_information": ["Clarify potential harms, affected people and oversight needs."]}
+      }
+    },
+    "technical_assessment": {
+      "recommended_approach": "insufficient_information",
+      "feasibility": "insufficient_information",
+      "rationale": "A technical solution cannot be selected before the problem and constraints are understood.",
+      "conditions": ["Complete focused discovery before selecting an approach."],
+      "alternative_approaches": [],
+      "data_requirements": [],
+      "recommended_technologies": [],
+      "architecture_components": [],
+      "technical_kpis": [],
+      "implementation_complexity": "unknown",
+      "architect_synthesis": null,
+      "architect_disagreements": []
+    },
+    "risk_assessment": {
+      "overall_risk": "unknown",
+      "rationale": "The scope, data and affected stakeholders are unknown.",
+      "evidence": [],
+      "risks": [],
+      "human_oversight": [],
+      "governance_recommendations": ["Assign a discovery owner and clarify applicable obligations."],
+      "formal_compliance_assessment": "not_performed"
+    },
+    "implementation_roadmap": [],
+    "recommendations": ["Clarify the workflow, value case, data and accountable owners."],
+    "assumptions": [],
+    "missing_information": ["The workflow, data, existing systems, sponsor and risk context require discovery."],
+    "limitations": ["This is a synthetic discovery draft, not a feasibility conclusion, compliance assessment or record of IBM execution."]
+  }
+}

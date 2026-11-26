@@ -1,0 +1,11 @@
+{
+  "operation": "read_only_trace_metadata_search",
+  "environment": "consultai-eu-de",
+  "start_time": "2026-11-25T15:52:04.241320Z",
+  "end_time": "2026-11-25T19:52:04.241320Z",
+  "limit": 20,
+  "inference_performed": false,
+  "status": "request_failed",
+  "exception_type": "ConnectionError",
+  "http_status": null
+}

@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "DimensionAssessment": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "type": "null"
+            },
+            "justification": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Justification",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/ReadinessEvidence"
+              },
+              "maxItems": 8,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "missing_information": {
+              "items": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Missing Information",
+              "type": "array"
+            }
+          },
+          "required": [
+            "score",
+            "justification",
+            "evidence",
+            "missing_information"
+          ],
+          "title": "DimensionAssessment",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100
+              ],
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "justification": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Justification",
+              "type": "string"
+            },
+            "evidence": {
+              "contains": {
+                "properties": {
+                  "source_kind": {
+                    "enum": [
+                      "user_statement",
+                      "document",
+                      "system_record"
+                    ]
+                  }
+                },
+                "required": [
+                  "source_kind"
+                ],
+                "type": "object"
+              },
+              "items": {
+                "$ref": "#/$defs/ReadinessEvidence"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "missing_information": {
+              "items": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 0,
+              "title": "Missing Information",
+              "type": "array"
+            }
+          },
+          "required": [
+            "score",
+            "justification",
+            "evidence",
+            "missing_information"
+          ],
+          "title": "DimensionAssessment",
+          "type": "object"
+        }
+      ],
+      "title": "DimensionAssessment"
+    },
+    "ReadinessEvidence": {
+      "additionalProperties": false,
+      "description": "Caller assertions, not retrieved or authenticated source records.",
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "user_statement",
+            "document",
+            "system_record",
+            "model_output"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_kind",
+        "reference",
+        "observation"
+      ],
+      "title": "ReadinessEvidence",
+      "type": "object"
+    },
+    "RiskAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "overall_risk": {
+          "enum": [
+            "unknown",
+            "provisional_low",
+            "provisional_medium",
+            "provisional_high"
+          ],
+          "title": "Overall Risk",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ReadinessEvidence"
+          },
+          "maxItems": 8,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "$ref": "#/$defs/RiskItem"
+          },
+          "maxItems": 16,
+          "title": "Risks",
+          "type": "array"
+        },
+        "human_oversight": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Human Oversight",
+          "type": "array"
+        },
+        "governance_recommendations": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Governance Recommendations",
+          "type": "array"
+        },
+        "formal_compliance_assessment": {
+          "const": "not_performed",
+          "title": "Formal Compliance Assessment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overall_risk",
+        "rationale",
+        "evidence",
+        "risks",
+        "human_oversight",
+        "governance_recommendations",
+        "formal_compliance_assessment"
+      ],
+      "title": "RiskAssessment",
+      "type": "object"
+    },
+    "RiskItem": {
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Risk",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "mitigation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "proposed_owner": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proposed Owner"
+        }
+      },
+      "required": [
+        "risk",
+        "severity",
+        "mitigation",
+        "proposed_owner"
+      ],
+      "title": "RiskItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "risk_analysis.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "risk_assessment": {
+      "$ref": "#/$defs/RiskAssessment"
+    },
+    "risk_manageability": {
+      "$ref": "#/$defs/DimensionAssessment"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "risk_assessment",
+    "risk_manageability",
+    "assumptions",
+    "missing_information",
+    "limitations"
+  ],
+  "title": "RiskAnalystContribution",
+  "type": "object"
+}

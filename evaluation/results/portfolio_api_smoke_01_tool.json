@@ -1,0 +1,67 @@
+{
+  "provenance": "Actual same-run tool arguments/output retrieved by the FastAPI Orchestrate runs adapter on 2026-11-26. This is the single authorized synthetic API smoke test.",
+  "input": {
+    "industry": "Retail",
+    "objectives": "Reduce manual work involved in sending invoice reminders.",
+    "constraints": "",
+    "available_data": "Invoice dates, payment status and customer email addresses. The availability of explicit due dates or payment terms has not been verified.",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue."
+  },
+  "output": {
+    "assessment": {
+      "architecture_components": [
+        "Database or data store for invoice and customer information",
+        "Scheduling system (e.g., cron jobs or task scheduler)",
+        "Email sending service or API",
+        "Rule engine or simple script to evaluate overdue conditions"
+      ],
+      "assumptions": [
+        "The business logic for determining overdue invoices is straightforward and does not require complex calculations",
+        "Customer email addresses are accurate and up-to-date",
+        "No legal or compliance restrictions on automated email communications"
+      ],
+      "data_requirements": [
+        "Invoice dates",
+        "Payment status",
+        "Customer email addresses",
+        "Due dates or payment terms (if not already included in invoice data)"
+      ],
+      "feasibility": "feasible",
+      "implementation_steps": [
+        "Extract and normalize invoice and customer data into a structured format",
+        "Define the rule for identifying overdue invoices (e.g., 7 days past due)",
+        "Develop a script or use an automation tool to query overdue invoices",
+        "Integrate with an email sending service to dispatch reminders",
+        "Set up a scheduling mechanism to run the script at regular intervals",
+        "Test the end-to-end process with a subset of data",
+        "Deploy to production and monitor performance"
+      ],
+      "limitations": [
+        "The solution is tailored to the specific rule of 7 days past due and may require modifications for different timeframes",
+        "Does not handle exceptions or special cases (e.g., disputed invoices) without additional logic"
+      ],
+      "missing_information": [
+        "Explicit due dates or payment terms in the invoice data",
+        "Existing IT infrastructure and compatibility with automation tools",
+        "Volume of invoices and expected growth rate"
+      ],
+      "rationale": "The problem involves a simple, rule-based workflow that can be automated using deterministic logic without requiring machine learning or AI. The available data (invoice dates, payment status, and email addresses) is sufficient to trigger automated email reminders based on predefined conditions (e.g., 7 days past due). This approach minimizes complexity, development time, and maintenance overhead while directly addressing the objective of reducing manual work.",
+      "recommended_approach": "deterministic_automation",
+      "risks": [
+        "Data quality issues (missing or incorrect email addresses)",
+        "Potential for sending reminders to customers who have already paid",
+        "System downtime or scheduling failures leading to missed reminders"
+      ],
+      "technical_kpis": [
+        "Automation coverage percentage (target: 100% of overdue invoices)",
+        "Average time to send reminder after due date (target: < 1 hour)",
+        "Error rate in email delivery (target: < 1%)"
+      ]
+    },
+    "invocation_id": "faf4121d-adae-4bc5-b1e7-beabb6abdb89",
+    "latency_ms": 7252,
+    "model_id": "ibm/granite-4-h-small",
+    "source": "watsonx.ai",
+    "status": "success"
+  }
+}

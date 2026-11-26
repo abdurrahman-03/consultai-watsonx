@@ -1,0 +1,110 @@
+{
+  "schema_version": "business_analysis.v1",
+  "business_analysis": {
+    "problem_summary": "Staff currently send manual email reminders to customers exactly seven days after an invoice becomes overdue, creating repetitive work and potential delays.",
+    "objectives": [
+      "Automate the generation and dispatch of overdue invoice reminder emails.",
+      "Maintain human oversight of reminder content and exception handling.",
+      "Ensure reminders are sent precisely seven days after the actual due date, not merely based on issue date."
+    ],
+    "stakeholders": [
+      "Accounts Receivable team (primary users)",
+      "Finance leadership (sponsor)",
+      "IT operations (automation platform owner)",
+      "Customers receiving reminders (indirect stakeholder)"
+    ],
+    "requirements": [
+      "Access to invoice issue dates, payment status, customer email addresses, and accurate due‑date fields.",
+      "Business rule: send one reminder exactly seven days after the invoice due date, only if payment not received.",
+      "Human oversight step to review or approve reminders before dispatch.",
+      "Audit trail of reminders sent and any manual overrides.",
+      "Compliance with data privacy regulations for customer email usage."
+    ],
+    "expected_benefits": [
+      "Reduced manual effort for Accounts Receivable staff.",
+      "More consistent and timely reminder timing, potentially improving cash‑flow.",
+      "Decreased risk of missed or delayed reminders.",
+      "Improved visibility into reminder performance through automated reporting."
+    ],
+    "business_kpis": [
+      {
+        "name": "Manual reminder work hours saved per month",
+        "definition": "Difference between baseline staff hours spent on manual reminders and hours after automation.",
+        "target": null,
+        "alert_threshold": null
+      },
+      {
+        "name": "Percentage of overdue invoices with reminder sent on schedule",
+        "definition": "Ratio of reminders sent exactly seven days after due date to total overdue invoices.",
+        "target": null,
+        "alert_threshold": null
+      },
+      {
+        "name": "Days sales outstanding (DSO) change",
+        "definition": "Average number of days between invoice issue and payment receipt before and after automation.",
+        "target": null,
+        "alert_threshold": null
+      }
+    ],
+    "ai_value_assessment": {
+      "decision": "prefer_simpler_automation",
+      "rationale": "The task is a deterministic rule‑based reminder that can be satisfied with a straightforward workflow or scripting solution. No evidence of complex language generation, unstructured data handling, or predictive analytics that would justify a machine‑learning model. Simpler automation meets the desired outcome with lower risk and implementation effort."
+    }
+  },
+  "business_value": {
+    "score": null,
+    "justification": "Insufficient quantitative evidence on the scale of manual effort, cost of current process, and expected benefit magnitude to assign a numeric anchor.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/business_problem",
+        "observation": "Staff manually email customers seven days after an invoice becomes overdue."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/desired_outcome",
+        "observation": "Reduce manual reminder work."
+      }
+    ],
+    "missing_information": [
+      "Current average number of manual reminder emails sent per month.",
+      "Staff time (hours) spent on manual reminders.",
+      "Estimated cost of staff time for manual reminders.",
+      "Projected reduction in overdue days or improvement in cash‑flow from timely reminders.",
+      "Comparison of implementation cost for rule‑based automation versus an AI‑based solution."
+    ]
+  },
+  "organizational_readiness": {
+    "score": null,
+    "justification": "Key organizational factors such as confirmed sponsorship, dedicated implementation capacity, and defined change‑management processes are not documented.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/constraints",
+        "observation": "Retain human oversight."
+      }
+    ],
+    "missing_information": [
+      "Identified sponsor or executive owner for the automation project.",
+      "Allocated resources (e.g., developer time, IT support) for building and maintaining the automation.",
+      "Training plan for Accounts Receivable staff on the new workflow.",
+      "Process for handling exceptions or manual overrides.",
+      "Governance and audit procedures for reminder communications."
+    ]
+  },
+  "assumptions": [
+    "Invoice due‑date fields will be made available and are accurate.",
+    "Payment‑term rules can be programmatically derived or stored.",
+    "Customer email addresses are current and consent for electronic communications exists."
+  ],
+  "missing_information": [
+    "Exact due‑date calculation logic and confirmation of payment‑term rules.",
+    "Volume of invoices and overdue cases to size the automation.",
+    "Existing systems that hold invoice data and their integration capabilities."
+  ],
+  "limitations": [
+    "Analysis is based solely on the provided user statements; no documents or system records were reviewed.",
+    "Quantitative benefit estimates are not possible without additional operational data.",
+    "The recommendation assumes that a rule‑based workflow can be integrated with existing finance systems."
+  ]
+}

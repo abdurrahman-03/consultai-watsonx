@@ -1,0 +1,157 @@
+{
+  "schema_version": "consulting_draft.v2",
+  "contribution_references": {
+    "business": "business_analyst:business_analysis.v1",
+    "architect": "Untitled_Agent_1_8781x2:architect_synthesis.v2",
+    "risk": "risk_analyst:risk_analysis.v1"
+  },
+  "executive_summary": "The retail organization manually sends a single overdue‑invoice reminder email exactly seven days after an invoice becomes overdue. Automating this deterministic workflow can eliminate repetitive effort, improve consistency, and free staff for higher‑value activities. A simple rule‑based automation (deterministic automation) is sufficient; machine‑learning or generative AI would add unnecessary complexity. Critical gaps remain around due‑date calculation rules, data availability, and concrete governance structures, so the recommendation is to run a focused pilot after closing those gaps.",
+  "technical_assessment": {
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "The reminder logic is a clear rule (send one email seven days after an invoice becomes overdue) and the required data are basic transactional fields. Deterministic automation can satisfy the business need without AI. Feasibility is conditional because due‑date rules and reliable due‑date fields have not been confirmed.",
+    "conditions": [
+      "Confirm exact due‑date calculation rules and where they are stored.",
+      "Validate that due‑date fields are available or can be derived reliably.",
+      "Design and implement a human‑review approval step before dispatch.",
+      "Ensure email service integration supports logging, bounce handling, and audit requirements."
+    ],
+    "alternative_approaches": [],
+    "data_requirements": [
+      "Invoice issue date, payment status, and a reliable due‑date field or formula.",
+      "Customer email address with consent for reminder communications.",
+      "Payment‑term definitions (e.g., net‑30, net‑45) for due‑date computation."
+    ],
+    "recommended_technologies": [
+      "Workflow/orchestration engine (e.g., Apache Airflow, Azure Logic Apps)",
+      "Email service API (e.g., SendGrid, AWS SES)",
+      "Audit‑logging datastore"
+    ],
+    "architecture_components": [
+      "Data extraction layer from the invoicing system",
+      "Due‑date calculation module",
+      "Scheduler that runs daily to identify overdue invoices",
+      "Email generation and delivery component",
+      "Human‑review UI for pending reminders"
+    ],
+    "technical_kpis": [],
+    "implementation_complexity": "low",
+    "architect_disagreements": [
+      "Granite marked the solution as fully feasible, but without confirmed due‑date rules the automation could mis‑time reminders; therefore we qualify feasibility as conditional."
+    ]
+  },
+  "readiness_inputs": {
+    "data_readiness": {
+      "score": null,
+      "justification": "Due‑date calculation rules and the exact due‑date field are not yet confirmed; without these, the core data needed for the automation cannot be validated.",
+      "evidence": [
+        {
+          "source_kind": "user_statement",
+          "reference": "assessment_request/available_data",
+          "observation": "Invoice dates, payment status and customer email addresses are available; due‑date fields and payment‑term rules have not been confirmed."
+        }
+      ],
+      "missing_information": [
+        "Exact due‑date calculation rules (e.g., net‑30, net‑45) and their storage location",
+        "Confirmed presence and format of a due‑date field or reliable derivation method",
+        "Data quality assessment for invoice dates, payment status, and email addresses"
+      ]
+    },
+    "technical_feasibility": {
+      "score": null,
+      "justification": "Deterministic automation is conceptually feasible, but key implementation constraints (due‑date logic, human‑oversight workflow, email service integration) lack confirmed details, preventing a definitive rating.",
+      "evidence": [
+        {
+          "source_kind": "model_output",
+          "reference": "architect_synthesis.v2/recommendation",
+          "observation": "Deterministic automation is conditionally feasible pending clarification of due‑date rules and oversight integration."
+        }
+      ],
+      "missing_information": [
+        "Validated due‑date computation method",
+        "Design of the human‑review approval UI",
+        "Details of the email service API and its compliance capabilities"
+      ]
+    }
+  },
+  "implementation_roadmap": [
+    {
+      "phase": "Discovery & Requirements",
+      "objective": "Finalize due‑date calculation rules and identify data sources.",
+      "tasks": [
+        "Interview finance owners to capture payment‑term definitions.",
+        "Map invoice system fields to required inputs.",
+        "Document data quality checks."
+      ],
+      "deliverables": [
+        "Requirements specification",
+        "Data mapping document"
+      ],
+      "estimated_duration": null
+    },
+    {
+      "phase": "Prototype Development",
+      "objective": "Build a minimal deterministic automation prototype.",
+      "tasks": [
+        "Implement due‑date calculation script.",
+        "Create scheduled job to identify overdue invoices.",
+        "Integrate with email API for a test batch.",
+        "Add a simple UI for human approval of pending reminders."
+      ],
+      "deliverables": [
+        "Prototype code repository",
+        "Test batch results",
+        "Approval UI mockup"
+      ],
+      "estimated_duration": null
+    },
+    {
+      "phase": "Pilot & Validation",
+      "objective": "Run the prototype in production with limited scope.",
+      "tasks": [
+        "Select a subset of customers/invoices for pilot.",
+        "Monitor reminder timing, duplicate prevention, and email bounce rates.",
+        "Collect feedback from accounts‑receivable staff on oversight workflow."
+      ],
+      "deliverables": [
+        "Pilot performance report",
+        "Updated risk and governance documentation"
+      ],
+      "estimated_duration": null
+    },
+    {
+      "phase": "Full Rollout",
+      "objective": "Deploy the solution organization‑wide.",
+      "tasks": [
+        "Scale scheduling job to cover all invoices.",
+        "Implement full audit logging and alerting.",
+        "Train staff on the oversight UI and escalation procedures."
+      ],
+      "deliverables": [
+        "Production deployment package",
+        "Operations handbook"
+      ],
+      "estimated_duration": null
+    }
+  ],
+  "recommendations": [
+    "Proceed with a deterministic automation pilot after clarifying due‑date rules and establishing a human‑review step.",
+    "Leverage existing workflow/orchestration tools rather than building custom AI models.",
+    "Implement robust idempotency and duplicate‑prevention controls to avoid multiple reminders.",
+    "Establish clear ownership (Finance Operations lead) for the reminder workflow and risk mitigation."
+  ],
+  "assumptions": [
+    "Invoice due dates can be derived from existing metadata once payment‑term rules are clarified.",
+    "Customer email addresses are valid and consent for reminder communications exists."
+  ],
+  "missing_information": [
+    "Exact due‑date calculation rules and storage location.",
+    "Design and responsibility for the human‑oversight approval process.",
+    "Quantified baseline of current manual effort and target savings.",
+    "Designated risk owners and concrete control implementations."
+  ],
+  "limitations": [
+    "Analysis is based solely on the provided intake text and generated model outputs; no system records or documents were examined.",
+    "Readiness scores are null due to material information gaps; no quantitative readiness index is produced."
+  ]
+}

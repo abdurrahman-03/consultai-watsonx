@@ -1,0 +1,170 @@
+{
+  "reviewed_date": "2026-11-26",
+  "timezone": "Asia/Dubai",
+  "provenance": "User supplied draft-Preview steps, tool arguments/output and byte-for-byte lead attachment. Codex then independently retrieved the existing authenticated runtime trace through read-only ADK APIs, recovering child outputs and original request without inference replay. Only selected final contract data and provenance metadata retained in the trace extract; full provider telemetry remains private.",
+  "files": {
+    "response": "evaluation/results/retail_invoice_collaboration_01_response.json",
+    "tool": "evaluation/results/retail_invoice_collaboration_01_tool.json",
+    "observed_steps": "evaluation/results/retail_invoice_collaboration_01_observed_steps.json",
+    "request": "evaluation/results/retail_invoice_collaboration_01_request.json",
+    "business_response": "evaluation/results/retail_invoice_collaboration_01_business_response.json",
+    "architect_response": "evaluation/results/retail_invoice_collaboration_01_architect_response.json",
+    "risk_response": "evaluation/results/retail_invoice_collaboration_01_risk_response.json",
+    "embedded_architect": "evaluation/results/retail_invoice_collaboration_01_embedded_architect.json",
+    "trace_extract": "evaluation/results/retail_invoice_collaboration_01_trace_extract.json",
+    "trace_search": "evaluation/results/retail_invoice_collaboration_01_trace_search.json",
+    "trace_search_network_01": "evaluation/results/retail_invoice_collaboration_01_trace_search_network_01.json",
+    "trace_observations": "evaluation/results/retail_invoice_collaboration_01_trace_observations.json"
+  },
+  "sha256": {
+    "response": "963a38261c67c057283d6fcd14856249d074114dd0ec88790a55979081e10b69",
+    "tool": "898713a54675349846a1ece070c3faf080badc6a292c6fb6304e7c5155935088",
+    "observed_steps": "37e4fccbf805edc474226be4408a22d2ef4723cce02eb19456ce069db0965331",
+    "request": "2610f904be37023b8691a6c7eef1f8cf846d6a54f1fde97e15e443168ad012b3",
+    "business_response": "15c9f43e77fb2caf04623638e46ca1ca75974bd9c019935623c7de1bc371c699",
+    "architect_response": "2170dad00629ffa043e9756ab3d6c601d87f8b7d0e2c7128f3e1ede9404377f6",
+    "risk_response": "e0b7cb08c30841d9b060b5ac21e73931e47882d438b5f9647a58095a4502474b",
+    "embedded_architect": "2170dad00629ffa043e9756ab3d6c601d87f8b7d0e2c7128f3e1ede9404377f6",
+    "trace_extract": "79ad1f83fde893aabb7aa44022e02ed0b434e3bc616ed7dcd6c58ca42d7f12b5",
+    "trace_search": "ecb5931ee66d34cc2c1a46af64d1d01281cea3b001496f7e30ab90d4aa17d808",
+    "trace_search_network_01": "ded62a1ac1fdfe57da2f028ad2c8b31d51a7d1ceb4502dbde4a94c00aaa4e447",
+    "trace_observations": "233aa752adee18fcb3649a4735b1259b3fd9e50248afcd120203cd646a887fbb"
+  },
+  "execution": {
+    "trace_id": "a653ba2c2c5b66d641ecf943d1fd533b",
+    "session_id": "ee825577-c7f8-48c0-a65f-5039c6076238",
+    "environment": "draft",
+    "environment_basis": "User confirmed builder Preview; trace attributes report draft. Generic observation environment=development and version=1.0.0 are not treated as deployment-version evidence.",
+    "trace_observations": 83,
+    "observation_cursor": null,
+    "lead_agent_id": "fa2ce1ea-3b33-423d-875c-688e4c429591",
+    "children": [
+      {
+        "identity": {
+          "current_agent": "business_analyst",
+          "current_agent_id": "2122cc43-43ba-4606-b3f3-8060b677a5fa",
+          "agent_display_name": "business_analyst"
+        },
+        "observation_id": "b4a8b71a091062b3",
+        "parent_observation_id": "23f405d5b58b40ba"
+      },
+      {
+        "identity": {
+          "current_agent": "Untitled_Agent_1_8781x2",
+          "current_agent_id": "a3e59d45-70b9-4ad0-a8fa-a2996ba52334",
+          "agent_display_name": "solution_architect"
+        },
+        "observation_id": "0dc81041b7ae3c74",
+        "parent_observation_id": "30aa34fb200728ce"
+      },
+      {
+        "identity": {
+          "current_agent": "risk_analyst",
+          "current_agent_id": "6abb6766-57f0-46cc-b731-b210a561fbf9",
+          "agent_display_name": "risk_analyst"
+        },
+        "observation_id": "7202248456858bf0",
+        "parent_observation_id": "f779a85d080ba79f"
+      }
+    ],
+    "tool_invocation_id": "411305ce-5ef3-427f-a270-700b98135f4f",
+    "tool_model_id": "ibm/granite-4-h-small",
+    "reported_tool_latency_ms": 4189,
+    "independently_reexecuted": false,
+    "deployment_version_verified": false
+  },
+  "automated_checks": {
+    "actual_tool_hosted_input_and_assessment_schemas": "passed offline; values unchanged",
+    "authenticated_trace_tool_matches_user_record": true,
+    "authenticated_trace_lead_matches_attachment": true,
+    "business_child_schema": "passed",
+    "risk_child_schema": "passed",
+    "architect_child_invoice_policy": "passed",
+    "architect_matches_embedded_copy": true,
+    "risk_section_matches_child": true,
+    "lead_draft_schema": "rejected",
+    "lead_schema_errors": [
+      {
+        "location": [
+          "business_analysis",
+          "assumptions"
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "location": [
+          "business_analysis",
+          "missing_information"
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "location": [
+          "business_analysis",
+          "limitations"
+        ],
+        "type": "extra_forbidden"
+      }
+    ],
+    "full_collaboration_acceptance": "rejected",
+    "full_collaboration_rejection_code": "invalid_collaboration_schema",
+    "isolated_readiness_validation": {
+      "status": "insufficient_data",
+      "overall_score": null,
+      "scored_weight_percent": 0,
+      "interpretation": "Structure/arithmetic on the rejected draft only; not an accepted report or verification of evidence truth."
+    },
+    "source_references_resolved": 3,
+    "specialist_readiness_exact_copy": {
+      "business_value": false,
+      "organizational_readiness": false,
+      "risk_manageability": false
+    },
+    "actual_original_request_to_tool_mapping_match": true
+  },
+  "human_review": {
+    "native_participation": "Evidenced in independently retrieved authenticated draft trace: three collaborator function spans and distinct child workflow states/IDs with typed final responses. No live collaboration claim.",
+    "positive_findings": [
+      "Actual original request and tool arguments match the documented direct mapping.",
+      "Deterministic automation is the selected approach; architect qualifies Granite feasibility and challenges uniform payment terms.",
+      "All five readiness dimension scores, KPI targets/thresholds and structured roadmap estimates stay null.",
+      "All four invoice safeguards and outstanding due-date/payment-term/timezone confirmations are present."
+    ],
+    "blocking_findings": [
+      {
+        "stage": "lead_schema",
+        "issue": "Lead added assumptions, missing_information and limitations inside business_analysis. Actual business child kept these at its contribution wrapper level; its business_analysis itself was valid."
+      },
+      {
+        "stage": "lead_exact_copy",
+        "issue": "Lead rewrote business_value and organizational_readiness justifications, and risk_manageability justification and evidence references. The actual risk section and architect object were otherwise retained exactly."
+      }
+    ],
+    "quality_follow_ups": [
+      "Risk output labels generated architect/business proposals as user_statement evidence; those observations must be model_output unless actually present in original intake. Null scores do not make this provenance correct.",
+      "Lead lists the full approach vocabulary, including the selected approach, as alternatives rather than assessing relevant alternatives.",
+      "Daily checks are proposed without agreed cadence/timezone/workload policy; a null execution_schedule does not validate cadence hidden in prose.",
+      "KPI wording about a seven-day post-overdue window can imply any time within the window rather than the specified reminder trigger. Confirm measurement and tolerance.",
+      "Human oversight is expanded to a mandatory new approval UI; this should be a proposed design choice requiring confirmation, with existing platform capabilities investigated first.",
+      "Jurisdiction-specific requirements, statutory grace periods and individual risk severity need evidence/applicability review; formal compliance remains not_performed.",
+      "Raw Granite overstates existing-data sufficiency and optional human intervention despite missing due-date rules and the supplied oversight requirement."
+    ],
+    "numeric_quality_score": null
+  },
+  "local_changes": {
+    "lead_prompt": "Clarified exact copy paths, contribution metadata placement, immutable readiness objects, relevant alternatives, schedule confirmation and architect-versus-Granite disagreement scope.",
+    "risk_prompt": "Clarified generated-source classification and unspecified-jurisdiction handling.",
+    "contracts_relaxed": false,
+    "collected_outputs_repaired": false,
+    "remote_agents_updated": false,
+    "prompt_behavior_verified": false
+  },
+  "milestone_status": {
+    "native_specialist_participation": "independently trace-evidenced in draft",
+    "consolidated_report_acceptance": "rejected",
+    "live_collaboration": "not verified",
+    "client_report_acceptance": "not established",
+    "broad_evaluation": "not complete; one synthetic workflow scenario"
+  },
+  "next_step": "Reconcile and import the locally clarified risk and lead prompts, preserving architect. After actual access/allowance checks and chargeable-call authorization, run one fresh draft regression and retrieve its actual trace. Keep this rejected record unchanged."
+}

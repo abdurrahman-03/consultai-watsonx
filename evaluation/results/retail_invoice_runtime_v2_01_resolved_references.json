@@ -1,0 +1,26 @@
+{
+  "provenance": "Derived offline by Python from retained user-supplied execution evidence; not model output or an IBM trace.",
+  "recorded_date": "2026-11-25",
+  "environment": "draft, user confirmed",
+  "tool_evidence_file": "evaluation/results/retail_invoice_runtime_v2_01_tool.json",
+  "response_file": "evaluation/results/retail_invoice_runtime_v2_01_response.json",
+  "invocation_id": "967fbc10-0c0a-4738-b6b6-cb94f1d73c8d",
+  "model_id": "ibm/granite-4-h-small",
+  "references": [
+    {
+      "field": "recommended_approach",
+      "index": null,
+      "quote": "deterministic_automation"
+    },
+    {
+      "field": "feasibility",
+      "index": null,
+      "quote": "feasible"
+    },
+    {
+      "field": "missing_information",
+      "index": 0,
+      "quote": "Explicit confirmation of due dates or payment terms availability"
+    }
+  ]
+}

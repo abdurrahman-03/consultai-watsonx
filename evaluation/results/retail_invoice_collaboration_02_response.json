@@ -1,0 +1,401 @@
+{
+  "schema_version": "consulting_draft.v1",
+  "executive_summary": "The client seeks to automate a deterministic, rule‑based process of sending overdue‑invoice reminder emails seven days after the due date while retaining human oversight. Business analysis indicates clear objectives, stakeholder interest, and expected benefits, but lacks quantitative data on current manual effort and organizational commitment. The solution architect recommends a deterministic automation approach, conditional on clarifying due‑date data and payment‑term rules. Risk analysis identifies medium‑severity risks around due‑date accuracy, privacy consent, and integration reliability, with only weak manageability due to missing ownership and controls. Overall, the proposed deterministic automation is feasible but requires additional data, governance, and oversight mechanisms before implementation.",
+  "business_analysis": {
+    "problem_summary": "Staff currently send manual email reminders to customers exactly seven days after an invoice becomes overdue, creating repetitive work and potential delays.",
+    "objectives": [
+      "Automate the generation and dispatch of overdue invoice reminder emails.",
+      "Maintain human oversight of reminder content and exception handling.",
+      "Ensure reminders are sent precisely seven days after the actual due date, not merely based on issue date."
+    ],
+    "stakeholders": [
+      "Accounts Receivable team (primary users)",
+      "Finance leadership (sponsor)",
+      "IT operations (automation platform owner)",
+      "Customers receiving reminders (indirect stakeholder)"
+    ],
+    "requirements": [
+      "Access to invoice issue dates, payment status, customer email addresses, and accurate due‑date fields.",
+      "Business rule: send one reminder exactly seven days after the invoice due date, only if payment not received.",
+      "Human oversight step to review or approve reminders before dispatch.",
+      "Audit trail of reminders sent and any manual overrides.",
+      "Compliance with data privacy regulations for customer email usage."
+    ],
+    "expected_benefits": [
+      "Reduced manual effort for Accounts Receivable staff.",
+      "More consistent and timely reminder timing, potentially improving cash‑flow.",
+      "Decreased risk of missed or delayed reminders.",
+      "Improved visibility into reminder performance through automated reporting."
+    ],
+    "business_kpis": [
+      {
+        "name": "Manual reminder work hours saved per month",
+        "definition": "Difference between baseline staff hours spent on manual reminders and hours after automation.",
+        "target": null,
+        "alert_threshold": null
+      },
+      {
+        "name": "Percentage of overdue invoices with reminder sent on schedule",
+        "definition": "Ratio of reminders sent exactly seven days after due date to total overdue invoices.",
+        "target": null,
+        "alert_threshold": null
+      },
+      {
+        "name": "Days sales outstanding (DSO) change",
+        "definition": "Average number of days between invoice issue and payment receipt before and after automation.",
+        "target": null,
+        "alert_threshold": null
+      }
+    ],
+    "ai_value_assessment": {
+      "decision": "prefer_simpler_automation",
+      "rationale": "The task is a deterministic rule‑based reminder that can be satisfied with a straightforward workflow or scripting solution. No evidence of complex language generation, unstructured data handling, or predictive analytics that would justify a machine‑learning model. Simpler automation meets the desired outcome with lower risk and implementation effort."
+    }
+  },
+  "technical_assessment": {
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "The task is a straightforward rule‑based trigger (invoice overdue) with a single action (send reminder). Existing data elements are largely sufficient, but the due‑date calculation and payment‑term rules must be clarified before reliable automation can be deployed. Human oversight can be retained by requiring review or approval of generated reminders.",
+    "conditions": [
+      "Confirm availability and format of invoice due‑date fields or define a reliable due‑date calculation based on payment terms",
+      "Validate that customer email addresses are accurate and that an email delivery service is available",
+      "Establish a process for human review of reminder content before sending, or a approval step in the workflow"
+    ],
+    "alternative_approaches": [
+      "deterministic_automation"
+    ],
+    "data_requirements": [],
+    "recommended_technologies": [],
+    "architecture_components": [],
+    "technical_kpis": [],
+    "implementation_complexity": "unknown",
+    "architect_synthesis": {
+      "schema_version": "architect_synthesis.v2",
+      "supplied_facts": {
+        "industry": "Retail",
+        "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+        "objectives": "Reduce manual reminder work.",
+        "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+        "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date.",
+        "verification": "user_supplied_unverified"
+      },
+      "granite_findings": {
+        "source": "watsonx.ai",
+        "model_id": "ibm/granite-4-h-small",
+        "invocation_id": "b828db96-b8b3-46b6-a69f-85f000022d14",
+        "recommended_approach": "deterministic_automation",
+        "feasibility": "feasible",
+        "references": [
+          {
+            "field": "recommended_approach",
+            "index": null
+          },
+          {
+            "field": "feasibility",
+            "index": null
+          },
+          {
+            "field": "rationale",
+            "index": null
+          }
+        ]
+      },
+      "recommendation": {
+        "approach": "deterministic_automation",
+        "feasibility": "conditionally_feasible",
+        "rationale": "The task is a straightforward rule‑based trigger (invoice overdue) with a single action (send reminder). Existing data elements are largely sufficient, but the due‑date calculation and payment‑term rules must be clarified before reliable automation can be deployed. Human oversight can be retained by requiring review or approval of generated reminders.",
+        "conditions": [
+          "Confirm availability and format of invoice due‑date fields or define a reliable due‑date calculation based on payment terms",
+          "Validate that customer email addresses are accurate and that an email delivery service is available",
+          "Establish a process for human review of reminder content before sending, or a approval step in the workflow"
+        ],
+        "tool_disagreements": [
+          "Granite marked the solution as fully feasible, but the missing due‑date and payment‑term information introduces conditional feasibility; automation cannot be fully reliable without that data"
+        ],
+        "delivery_estimate": null,
+        "pilot_size": null,
+        "execution_schedule": null
+      },
+      "proposed_requirements": [
+        {
+          "description": "Access to a reliable invoice due‑date field or a deterministic rule to calculate due dates from payment terms",
+          "verification": "proposed_unverified"
+        },
+        {
+          "description": "Email sending capability (SMTP server, SendGrid, or similar) integrated with the existing system",
+          "verification": "proposed_unverified"
+        },
+        {
+          "description": "Logging and monitoring infrastructure to track reminder sends and failures",
+          "verification": "proposed_unverified"
+        },
+        {
+          "description": "Human oversight mechanism (e.g., approval queue or audit log) for sent reminders",
+          "verification": "proposed_unverified"
+        }
+      ],
+      "assumptions": [
+        "Payment terms are consistent enough to allow a single due‑date calculation method",
+        "Customer email addresses are valid and up‑to‑date",
+        "Existing billing system can be queried for invoice status and dates"
+      ],
+      "missing_information": [
+        "Exact definition and source of the invoice due‑date field",
+        "Payment‑term rules for different customers or product types",
+        "Timezone in which due dates and reminder timing should be evaluated",
+        "Preferred email template and content approval workflow",
+        "Communication policy regarding frequency and content of reminders"
+      ],
+      "operational_safeguards": [
+        {
+          "kind": "payment_reconciliation",
+          "proposal": "Before sending a reminder, verify the current payment status and ensure no dispute or partial payment exists for the invoice",
+          "verification": "proposed_unverified"
+        },
+        {
+          "kind": "duplicate_prevention",
+          "proposal": "Record each reminder sent per invoice and enforce a rule that only one reminder is sent for the defined seven‑day trigger",
+          "verification": "proposed_unverified"
+        },
+        {
+          "kind": "bounded_retries",
+          "proposal": "If email delivery fails, attempt a limited number of retries with back‑off, without sending additional reminders beyond the original trigger",
+          "verification": "proposed_unverified"
+        },
+        {
+          "kind": "failure_handling",
+          "proposal": "Log any send failures, generate alerts for operational staff, and provide a dashboard to review missed or failed reminders",
+          "verification": "proposed_unverified"
+        }
+      ],
+      "kpis": [
+        {
+          "name": "Automation coverage",
+          "definition": "Percentage of overdue invoices for which a reminder was automatically sent according to the defined rule",
+          "target": null,
+          "alert_threshold": null
+        },
+        {
+          "name": "Reminder latency",
+          "definition": "Average elapsed time between an invoice becoming overdue and the reminder email being sent",
+          "target": null,
+          "alert_threshold": null
+        },
+        {
+          "name": "Email delivery success rate",
+          "definition": "Proportion of reminder emails that result in a successful delivery event (e.g., accepted by email provider)",
+          "target": null,
+          "alert_threshold": null
+        },
+        {
+          "name": "Human oversight compliance",
+          "definition": "Rate at which reminders pass the required human review or approval step before sending",
+          "target": null,
+          "alert_threshold": null
+        }
+      ],
+      "limitations": [
+        "Automation relies on accurate due‑date calculation; incorrect rules may cause premature or delayed reminders",
+        "Complex payment arrangements, disputes, or partial payments are not handled without additional logic",
+        "Email deliverability cannot be guaranteed; bounce handling and reputation management are needed",
+        "The solution assumes existing infrastructure can support scheduled jobs and email sending"
+      ]
+    },
+    "architect_disagreements": []
+  },
+  "risk_assessment": {
+    "overall_risk": "unknown",
+    "rationale": "The request involves deterministic automation of overdue‑invoice reminders, but key data (due‑date fields, payment‑term rules) and governance artifacts (ownership, audit, incident response) are missing, preventing a confident risk rating.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/available_data",
+        "observation": "Invoice dates, payment status and customer email addresses are available; actual due‑date fields and payment‑term rules have not been confirmed."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/constraints",
+        "observation": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "business_analysis/business_analysis/requirements",
+        "observation": "Human oversight step to review or approve reminders before dispatch; audit trail of reminders sent and any manual overrides; compliance with data privacy regulations for customer email usage."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Inaccurate due‑date calculation could trigger reminders too early or too late, violating the business rule and potentially damaging customer relationships.",
+        "severity": "medium",
+        "mitigation": "Require a validated due‑date field or a deterministic calculation logic before deployment; include a pre‑run validation step.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Use of customer email addresses without confirmed consent may breach data‑privacy regulations (e.g., GDPR, CCPA).",
+        "severity": "medium",
+        "mitigation": "Document consent status; integrate with a privacy‑compliant email service; log consent metadata.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Human‑oversight step could be bypassed or become a bottleneck, reducing the intended control.",
+        "severity": "low",
+        "mitigation": "Implement mandatory approval workflow with audit logging; assign clear reviewer role and escalation path.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Lack of audit trail for sent reminders may hinder compliance reporting and dispute resolution.",
+        "severity": "low",
+        "mitigation": "Log each reminder dispatch with timestamp, invoice ID, recipient, and reviewer action; store logs in tamper‑evident storage.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "System integration failures (e.g., inability to fetch invoice data) could cause missed reminders.",
+        "severity": "medium",
+        "mitigation": "Add retry logic, monitoring alerts, and fallback notification to staff when data fetch fails.",
+        "proposed_owner": null
+      }
+    ],
+    "human_oversight": [
+      "Reviewer must approve reminder content before email is sent.",
+      "Periodic audit of reminder logs to verify compliance with the 7‑day rule.",
+      "Exception handling process for cases where due‑date cannot be computed."
+    ],
+    "governance_recommendations": [
+      "Confirm availability and reliability of invoice due‑date fields or define a deterministic due‑date calculation method.",
+      "Document and verify customer consent for email communications.",
+      "Establish a dedicated project sponsor and implementation owner.",
+      "Define a detailed incident‑response plan for reminder failures or privacy breaches.",
+      "Implement an audit‑trail storage mechanism with retention policy aligned to regulatory requirements."
+    ],
+    "formal_compliance_assessment": "not_performed"
+  },
+  "implementation_roadmap": [],
+  "recommendations": [
+    "Validate and expose a reliable invoice due‑date field or implement a deterministic calculation based on payment terms.",
+    "Integrate with an email delivery service and ensure customer consent is documented.",
+    "Build a workflow that triggers a reminder exactly seven days after the due date, includes a mandatory human‑approval step, and logs all actions.",
+    "Establish clear ownership, sponsorship, and resource allocation for the automation project.",
+    "Implement monitoring, alerting, and retry mechanisms for data‑fetch and email‑send failures.",
+    "Create an audit‑trail and periodic review process to verify compliance with the reminder timing rule."
+  ],
+  "assumptions": [
+    "Invoice due‑date fields will be made available and are accurate.",
+    "Payment‑term rules can be programmatically derived or stored.",
+    "Customer email addresses are current and consent for electronic communications exists."
+  ],
+  "missing_information": [
+    "Exact due‑date calculation logic and confirmation of payment‑term rules.",
+    "Volume of invoices and overdue cases to size the automation.",
+    "Existing systems that hold invoice data and their integration capabilities.",
+    "Identified sponsor or executive owner for the automation project.",
+    "Allocated development and operations resources for building and maintaining the workflow.",
+    "Detailed privacy‑consent records for customer email addresses.",
+    "Incident‑response and escalation procedures for reminder failures."
+  ],
+  "limitations": [
+    "Analysis is based solely on user‑provided statements; no documents, system records, or verified data were reviewed.",
+    "Quantitative benefit estimates (e.g., hours saved, cost reduction) are unavailable.",
+    "Risk scores and readiness assessments are provisional and heuristic, not empirically validated."
+  ],
+  "readiness_input": {
+    "schema_version": "readiness_input.v1",
+    "dimensions": {
+      "business_value": {
+        "score": null,
+        "justification": "Insufficient quantitative evidence on manual effort, cost, and benefit magnitude.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request/business_problem",
+            "observation": "Staff manually email customers seven days after an invoice becomes overdue."
+          },
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request/desired_outcome",
+            "observation": "Reduce manual reminder work."
+          }
+        ],
+        "missing_information": [
+          "Current average number of manual reminder emails sent per month.",
+          "Staff time (hours) spent on manual reminders.",
+          "Estimated cost of staff time for manual reminders.",
+          "Projected reduction in overdue days or improvement in cash‑flow from timely reminders.",
+          "Comparison of implementation cost for rule‑based automation versus an AI‑based solution."
+        ]
+      },
+      "data_readiness": {
+        "score": null,
+        "justification": "Due‑date fields and payment‑term rules are not confirmed; without them the automation cannot reliably determine the trigger point.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request/available_data",
+            "observation": "Invoice dates, payment status and customer email addresses are available; actual due‑date fields and payment‑term rules have not been confirmed."
+          }
+        ],
+        "missing_information": [
+          "Exact definition and source of the invoice due‑date field.",
+          "Payment‑term rules for different customers or product types.",
+          "Timezone for due‑date and reminder evaluation."
+        ]
+      },
+      "technical_feasibility": {
+        "score": null,
+        "justification": "Granite deems the approach feasible, but missing due‑date data and payment‑term logic create conditional feasibility; cannot assign a numeric anchor.",
+        "evidence": [
+          {
+            "source_kind": "model_output",
+            "reference": "architect_synthesis.granite_findings.feasibility",
+            "observation": "Granite marked feasibility as feasible."
+          }
+        ],
+        "missing_information": [
+          "Validated due‑date calculation method.",
+          "Integration details for fetching invoice data."
+        ]
+      },
+      "organizational_readiness": {
+        "score": null,
+        "justification": "Key factors such as confirmed sponsorship, allocated resources, and training plans are not documented.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request/constraints",
+            "observation": "Retain human oversight."
+          }
+        ],
+        "missing_information": [
+          "Identified sponsor or executive owner for the automation project.",
+          "Allocated development and operations resources.",
+          "Training plan for Accounts Receivable staff.",
+          "Process for handling exceptions or manual overrides.",
+          "Governance and audit procedures for reminder communications."
+        ]
+      },
+      "risk_manageability": {
+        "score": 25,
+        "justification": "Material risks are identified and high‑level mitigations proposed, but concrete owners, implemented controls, and documented review processes are missing, supporting only a weak manageability anchor.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "business_analysis/business_analysis/requirements",
+            "observation": "Human oversight step, audit trail, and privacy compliance are required."
+          },
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request/constraints",
+            "observation": "Retain human oversight; due‑date based reminder timing."
+          }
+        ],
+        "missing_information": [
+          "Identified risk owners for each listed risk.",
+          "Documented and tested human‑oversight workflow with approval logging.",
+          "Validated due‑date field availability and calculation logic.",
+          "Evidence of privacy‑consent records for customer email addresses.",
+          "Incident‑response and escalation procedures for reminder failures.",
+          "Monitoring and alerting design for integration failures."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Preserve historical Markdown formatting, including its original hard breaks.
+# Other files retain Git's default whitespace checks.
+evaluation/results/*.md whitespace=-blank-at-eol

@@ -1,0 +1,73 @@
+{
+  "schema_version": "architect_synthesis.v2",
+  "supplied_facts": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue",
+    "objectives": "reducing manual work",
+    "available_data": "invoice dates, payment status, customer emails",
+    "constraints": "",
+    "verification": "user_supplied_unverified"
+  },
+  "granite_findings": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "0e71293e-b960-4e3d-8d96-bbb5cd2781fc",
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "feasible",
+    "references": [
+      {"field": "rationale", "index": null},
+      {"field": "data_requirements", "index": 0},
+      {"field": "missing_information", "index": 0}
+    ]
+  },
+  "recommendation": {
+    "approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "Granite deems the problem feasible with deterministic automation, but missing details on email content, timing rules, existing IT integration points, and compliance require clarification before full implementation.",
+    "conditions": [
+      "Confirm precise business rules for email content and send timing (e.g., exact overdue threshold, language, branding).",
+      "Validate existing infrastructure for data extraction and email service integration.",
+      "Establish compliance requirements for outbound email communications (opt‑out handling, legal disclosures).",
+      "Ensure data quality for invoice dates, due dates, and payment status."
+    ],
+    "tool_disagreements": [
+      "Granite marked feasibility as \"feasible\" while our synthesis flags it as \"conditionally_feasible\" due to missing critical information (due date vs. invoice date, timezone, compliance)."
+    ],
+    "delivery_estimate": null,
+    "pilot_size": null,
+    "execution_schedule": null
+  },
+  "proposed_requirements": [
+    {"description": "Access to a data source containing invoice due dates, payment status, and customer email addresses.", "verification": "proposed_unverified"},
+    {"description": "Define business rule specifying when an invoice is considered overdue (e.g., 7 days after due date) and the exact email template content.", "verification": "proposed_unverified"},
+    {"description": "Identify or provision an email delivery service (SMTP, SendGrid, etc.) with ability to track delivery events.", "verification": "proposed_unverified"},
+    {"description": "Establish compliance guidelines for email reminders, including opt‑out handling and required disclosures.", "verification": "proposed_unverified"}
+  ],
+  "assumptions": [
+    "Invoice data includes explicit due dates separate from invoice creation dates.",
+    "Customer email addresses are current and consented for transactional communications.",
+    "The organization can schedule and run a daily/weekly automation job."
+  ],
+  "missing_information": [
+    "Exact email content template and any personalization fields beyond name.",
+    "Confirmation of due date or payment terms fields present in the data.",
+    "Timezone context for determining the 7‑day overdue calculation.",
+    "Communication policy details such as opt‑out handling and legal disclosures."
+  ],
+  "operational_safeguards": [
+    {"kind": "payment_reconciliation", "proposal": "Before sending a reminder, query the payment status to ensure the invoice is still unpaid and not under dispute.", "verification": "proposed_unverified"},
+    {"kind": "duplicate_prevention", "proposal": "Maintain a log of sent reminders per invoice and enforce a rule to send only one reminder per overdue event.", "verification": "proposed_unverified"},
+    {"kind": "bounded_retries", "proposal": "If an email send fails, retry a limited number of times with back‑off, ensuring no duplicate reminders are generated.", "verification": "proposed_unverified"},
+    {"kind": "failure_handling", "proposal": "Record any send failures, alert operations, and provide a manual review queue for unresolved reminders.", "verification": "proposed_unverified"}
+  ],
+  "kpis": [
+    {"name": "Automation Coverage", "definition": "Percentage of overdue invoices for which a reminder email is automatically sent.", "target": null, "alert_threshold": null},
+    {"name": "Email Delivery Success Rate", "definition": "Proportion of sent reminder emails that receive a successful delivery event from the email service.", "target": null, "alert_threshold": null},
+    {"name": "Manual Effort Reduction", "definition": "Hours per week saved by eliminating manual email composition and sending.", "target": null, "alert_threshold": null}
+  ],
+  "limitations": [
+    "Granite assessment assumes simple rule‑based logic and does not account for complex billing scenarios (partial payments, disputes).",
+    "No validation of existing system performance or scalability constraints.",
+    "Compliance and legal considerations are not evaluated by the model."
+  ]
+}

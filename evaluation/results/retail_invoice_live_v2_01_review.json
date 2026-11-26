@@ -1,0 +1,60 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "User explicitly supplied live-chat tool arguments, output and architect JSON after credential setup. Validated locally. No independent inference, hosted trace retrieval or deployment-version inspection was performed.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_live_v2_01_tool.json",
+  "response_file": "evaluation/results/retail_invoice_live_v2_01_response.json",
+  "resolved_references_file": "evaluation/results/retail_invoice_live_v2_01_resolved_references.json",
+  "tool_evidence_sha256": "106c8376bc2dcae80be7a47d8ae52f18c9b472e663340ef2c895f1b9ff232e61",
+  "response_sha256": "6eab79866607d9ddc22babe543a4c5a49a87e66fdc4e965e7da68e31402b361d",
+  "invocation_id": "aefc44f3-6e9f-4f9b-82c6-8ff45c59bd15",
+  "model_id": "ibm/granite-4-h-small",
+  "reported_tool_latency_ms": 4718,
+  "automated_checks": {
+    "hosted_tool_input_and_assessment_schemas": "passed",
+    "full_v2_invoice_policy_validator": "passed",
+    "actual_arguments_and_supplied_facts_match": true,
+    "source_metadata_and_conclusions_match": true,
+    "source_references_resolved": 3,
+    "raw_payloads_changed_during_resolution": false,
+    "targets_thresholds_and_estimates": "null as required",
+    "due_date_terms_timezone_and_safeguards": "passed"
+  },
+  "human_review": {
+    "integration_smoke_acceptance": "passed, based on user-provided live execution evidence",
+    "client_report_acceptance": "not established; candidate KPI and payment-state details need refinement",
+    "positive_findings": [
+      "Deterministic automation is appropriate for the supplied fixed-rule case.",
+      "Architect uses the actual Granite result and explicitly rejects its unsupported due-date derivation assumption.",
+      "Conditional feasibility, unknown due-date/payment-term availability, timezone and communication-policy questions are visible.",
+      "Unsupported raw Granite KPI targets are not propagated into accepted target fields.",
+      "All operational safeguards are proposed/unverified and numeric retry choices remain pending policy."
+    ],
+    "remaining_findings": [
+      {
+        "stage": "tool",
+        "issue": "Raw Granite still invents numerical KPI targets and assumes derivable due dates. These are unverified source findings, not accepted client targets or facts.",
+        "handling": "Keep the original evidence; the architect correctly qualifies feasibility, rejects the due-date assumption and leaves targets null. Carry these observations into broader evaluation."
+      },
+      {
+        "stage": "architect_kpi",
+        "issue": "Email Send Error Rate combines API acceptance failures with bounces, which can occur after acceptance.",
+        "follow_up": "Separate dispatch/API rejection rate from post-acceptance bounce rate and confirm event sources and denominators."
+      },
+      {
+        "stage": "architect_assumptions",
+        "issue": "Binary paid/unpaid status is an unverified assumption; partial payments and disputes are mentioned elsewhere.",
+        "follow_up": "Confirm richer payment/dispute state before defining eligibility or implementing reminders."
+      }
+    ],
+    "numeric_quality_score": null
+  },
+  "milestone_status": {
+    "orchestrate_to_tool_to_watsonx_ai": "complete on user-provided live evidence",
+    "granite_result_contributes_to_validated_synthesis": true,
+    "independently_reexecuted": false,
+    "deployment_version_independently_verified": false,
+    "native_specialist_collaboration": "not implemented or verified",
+    "full_quality_evaluation": "not complete; this is one synthetic smoke scenario"
+  },
+  "next_milestone": "Offline deterministic readiness rubric and evidence-aware scoring contract, followed by native specialist collaboration. Preserve agent identity and do not rerun this successful smoke merely to reconfirm it."
+}

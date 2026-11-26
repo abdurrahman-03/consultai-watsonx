@@ -1,0 +1,601 @@
+{
+  "provenance": "Selected fields and final contract outputs from an authenticated read-only ADK trace export. No inference replay. Raw provider telemetry and hidden generation content remain in a private temporary file, not copied into this artifact.",
+  "trace_id": "a653ba2c2c5b66d641ecf943d1fd533b",
+  "environment": "draft",
+  "private_raw_trace_sha256": "5bdd07bcd09c29a3a786caae51752af72a9cca30b916a28ccb63ef0e9ea3c4ff",
+  "pagination": {
+    "data_count": 83,
+    "meta": {
+      "cursor": null
+    }
+  },
+  "observations": [
+    {
+      "id": "37551a499014117f",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "7ed6463c5017bda2",
+      "name": "POST /orchestrate/runs",
+      "type": "SPAN",
+      "startTime": "2026-11-25T19:42:07.962Z",
+      "endTime": "2026-11-25T19:42:08.516Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": []
+    },
+    {
+      "id": "90e0b5f5ac3ff73f",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "b96b6674108d9e4c",
+      "name": "chat_with_collaborator_business_analyst",
+      "type": "SPAN",
+      "startTime": "2026-11-25T19:42:10.273Z",
+      "endTime": "2026-11-25T19:42:10.274Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": [
+        "b96b6674108d9e4c",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "b4a8b71a091062b3",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "23f405d5b58b40ba",
+      "name": "LangGraph[collaborator:a4e478ee-39b4-bb33-8ee7-f703d4381efb]",
+      "type": "CHAIN",
+      "startTime": "2026-11-25T19:42:10.405Z",
+      "endTime": "2026-11-25T19:42:13.174Z",
+      "reported_environment": "draft",
+      "child_identity": {
+        "current_agent": "business_analyst",
+        "current_agent_id": "2122cc43-43ba-4606-b3f3-8060b677a5fa",
+        "agent_display_name": "business_analyst"
+      },
+      "ancestor_observation_ids": [
+        "23f405d5b58b40ba",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "77bdeaf761b85b0d",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "e03dbdf69baea192",
+      "name": "chat_with_collaborator_solution_architect",
+      "type": "SPAN",
+      "startTime": "2026-11-25T19:42:14.772Z",
+      "endTime": "2026-11-25T19:42:14.773Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": [
+        "e03dbdf69baea192",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "0dc81041b7ae3c74",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "30aa34fb200728ce",
+      "name": "LangGraph[collaborator:55c5c836-2247-a09a-fc47-c6256bbf823e]",
+      "type": "CHAIN",
+      "startTime": "2026-11-25T19:42:14.890Z",
+      "endTime": "2026-11-25T19:42:27.481Z",
+      "reported_environment": "draft",
+      "child_identity": {
+        "current_agent": "Untitled_Agent_1_8781x2",
+        "current_agent_id": "a3e59d45-70b9-4ad0-a8fa-a2996ba52334",
+        "agent_display_name": "solution_architect"
+      },
+      "ancestor_observation_ids": [
+        "30aa34fb200728ce",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "1261393cbd93715c",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "797400d1af48fea2",
+      "name": "assess_ai_feasibility",
+      "type": "SPAN",
+      "startTime": "2026-11-25T19:42:15.914Z",
+      "endTime": "2026-11-25T19:42:23.403Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": [
+        "797400d1af48fea2",
+        "0dc81041b7ae3c74",
+        "30aa34fb200728ce",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "18496f5ab61be6bc",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "cecb748317fac00f",
+      "name": "chat_with_collaborator_risk_analyst",
+      "type": "SPAN",
+      "startTime": "2026-11-25T19:42:31.063Z",
+      "endTime": "2026-11-25T19:42:31.064Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": [
+        "cecb748317fac00f",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "7202248456858bf0",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "f779a85d080ba79f",
+      "name": "LangGraph[collaborator:d724ad7c-163f-4379-c139-86c45bec0893]",
+      "type": "CHAIN",
+      "startTime": "2026-11-25T19:42:31.213Z",
+      "endTime": "2026-11-25T19:42:34.661Z",
+      "reported_environment": "draft",
+      "child_identity": {
+        "current_agent": "risk_analyst",
+        "current_agent_id": "6abb6766-57f0-46cc-b731-b210a561fbf9",
+        "agent_display_name": "risk_analyst"
+      },
+      "ancestor_observation_ids": [
+        "f779a85d080ba79f",
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "4774ee605b7235ac",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "a4af1ac23e3fda8e",
+      "name": "agent",
+      "type": "CHAIN",
+      "startTime": "2026-11-25T19:42:34.713Z",
+      "endTime": "2026-11-25T19:42:45.958Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": [
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    },
+    {
+      "id": "05fa396312d500f7",
+      "traceId": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "parentObservationId": "a4af1ac23e3fda8e",
+      "name": "answer",
+      "type": "CHAIN",
+      "startTime": "2026-11-25T19:42:45.962Z",
+      "endTime": "2026-11-25T19:42:45.966Z",
+      "reported_environment": "draft",
+      "agent_name": "lead_consultant",
+      "ancestor_observation_ids": [
+        "a4af1ac23e3fda8e",
+        "37551a499014117f"
+      ]
+    }
+  ],
+  "tool_record": {
+    "input": {
+      "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+      "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+      "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date.",
+      "industry": "Retail",
+      "objectives": "Reduce manual reminder work."
+    },
+    "output": {
+      "assessment": {
+        "architecture_components": [
+          "Database or data warehouse to store invoice and customer data",
+          "Scheduled job or workflow orchestrator to trigger reminders",
+          "Email service API for sending reminders"
+        ],
+        "assumptions": [
+          "Payment terms are consistent across invoices",
+          "Customer email addresses are valid and up-to-date"
+        ],
+        "data_requirements": [
+          "Invoice issue date",
+          "Payment due date",
+          "Payment status",
+          "Customer email address"
+        ],
+        "feasibility": "feasible",
+        "implementation_steps": [
+          "Validate and standardize due date calculation rules",
+          "Create a data pipeline to extract relevant invoice and customer data",
+          "Develop a scheduled job to query overdue invoices and trigger email sends",
+          "Integrate with email service provider API",
+          "Implement logging and monitoring for the automated process",
+          "Conduct user acceptance testing with human oversight"
+        ],
+        "limitations": [
+          "Does not address complex cases requiring human judgment",
+          "Relies on data quality and system uptime"
+        ],
+        "missing_information": [
+          "Specific payment term rules for different customer segments",
+          "Regulatory requirements for overdue invoice communications"
+        ],
+        "rationale": "The problem is well-defined with clear triggers (invoice overdue) and actions (send reminder). Existing data (invoice dates, payment status, email addresses) is sufficient to automate the reminder process without human intervention, while still allowing manual review if needed. No complex patterns or predictions are required.",
+        "recommended_approach": "deterministic_automation",
+        "risks": [
+          "Incorrect due date calculation leading to premature or delayed reminders",
+          "Email deliverability issues",
+          "System downtime affecting reminder delivery"
+        ],
+        "technical_kpis": [
+          "Automation coverage (% of overdue invoices with automated reminders)",
+          "Average time from overdue to reminder sent",
+          "Error rate in automated emails"
+        ]
+      },
+      "invocation_id": "411305ce-5ef3-427f-a270-700b98135f4f",
+      "latency_ms": 4189,
+      "model_id": "ibm/granite-4-h-small",
+      "source": "watsonx.ai",
+      "status": "success"
+    }
+  },
+  "original_request": {
+    "schema_version": "assessment_request.v1",
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "desired_outcome": "Reduce manual reminder work.",
+    "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+    "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date."
+  },
+  "child_outputs": {
+    "business": {
+      "schema_version": "business_analysis.v1",
+      "business_analysis": {
+        "problem_summary": "Staff currently send overdue invoice reminder emails manually, requiring them to track when invoices become overdue and then email customers seven days later.",
+        "objectives": [
+          "Automate the identification of overdue invoices based on due dates.",
+          "Automatically generate and send a reminder email to the customer seven days after the invoice becomes overdue.",
+          "Maintain human oversight of reminder content and sending decisions."
+        ],
+        "stakeholders": [
+          "Accounts receivable staff",
+          "Finance leadership",
+          "Customers receiving reminders",
+          "IT / automation platform owners"
+        ],
+        "requirements": [
+          "Access to invoice issue dates, payment status, customer email addresses, and reliable due‑date fields or payment‑term rules.",
+          "Business rule: an invoice is overdue after its due date; a single reminder is sent exactly seven days after overdue status.",
+          "Human review step before email dispatch to retain oversight.",
+          "Audit trail of reminder generation and sending."
+        ],
+        "expected_benefits": [
+          "Reduced manual effort for accounts‑receivable staff.",
+          "More consistent timing of overdue reminders.",
+          "Potential improvement in payment timeliness."
+        ],
+        "business_kpis": [
+          {
+            "name": "Manual reminder workload (hours per week)",
+            "definition": "Total hours staff spend on composing and sending overdue reminders.",
+            "target": null,
+            "alert_threshold": null
+          },
+          {
+            "name": "Reminder dispatch timeliness",
+            "definition": "Percentage of reminders sent within the defined 7‑day post‑overdue window.",
+            "target": null,
+            "alert_threshold": null
+          },
+          {
+            "name": "Days sales outstanding (DSO)",
+            "definition": "Average number of days between invoice issue and payment receipt.",
+            "target": null,
+            "alert_threshold": null
+          }
+        ],
+        "ai_value_assessment": {
+          "decision": "prefer_simpler_automation",
+          "rationale": "The described need can be satisfied with rule‑based workflow automation (e.g., scheduled queries and email templates). No evidence indicates that machine‑learning or generative AI would provide additional benefit over deterministic logic, and the data required (due dates) are not yet confirmed."
+        }
+      },
+      "business_value": {
+        "score": null,
+        "justification": "Insufficient information to quantify benefit magnitude, cost of automation versus manual effort, or comparison with simpler rule‑based automation.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request.business_problem",
+            "observation": "Staff manually email customers seven days after an invoice becomes overdue."
+          },
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request.desired_outcome",
+            "observation": "Reduce manual reminder work."
+          }
+        ],
+        "missing_information": [
+          "Quantified current manual effort (hours per week) spent on reminders.",
+          "Estimated cost and effort to implement rule‑based automation versus AI‑based solution.",
+          "Projected impact on payment timeliness or cash flow."
+        ]
+      },
+      "organizational_readiness": {
+        "score": null,
+        "justification": "Key details about sponsorship, capacity, and change management are not provided.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "assessment_request.constraints",
+            "observation": "Retain human oversight; invoice due‑date fields not confirmed."
+          }
+        ],
+        "missing_information": [
+          "Identified sponsor or accountable owner for the automation initiative.",
+          "Available staff capacity to develop, test, and maintain the workflow.",
+          "Training or change‑management plan for accounts‑receivable staff."
+        ]
+      },
+      "assumptions": [
+        "Due‑date fields or payment‑term rules will be made available and reliable before automation is built.",
+        "Human oversight will be implemented as a review step prior to email dispatch."
+      ],
+      "missing_information": [
+        "Exact definition and source of invoice due dates.",
+        "Current volume of overdue invoices and reminder frequency.",
+        "Existing technology stack for scheduling and email sending."
+      ],
+      "limitations": [
+        "Analysis is based solely on the provided textual description; no documents or system records were reviewed.",
+        "Benefit estimates and KPI targets are placeholders pending quantitative data.",
+        "The recommendation assumes that deterministic rule‑based automation is feasible within the organization’s existing technology."
+      ]
+    },
+    "architect": {
+      "schema_version": "architect_synthesis.v2",
+      "supplied_facts": {
+        "industry": "Retail",
+        "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+        "objectives": "Reduce manual reminder work.",
+        "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+        "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date.",
+        "verification": "user_supplied_unverified"
+      },
+      "granite_findings": {
+        "source": "watsonx.ai",
+        "model_id": "ibm/granite-4-h-small",
+        "invocation_id": "411305ce-5ef3-427f-a270-700b98135f4f",
+        "recommended_approach": "deterministic_automation",
+        "feasibility": "feasible",
+        "references": [
+          {
+            "field": "recommended_approach",
+            "index": null
+          },
+          {
+            "field": "feasibility",
+            "index": null
+          },
+          {
+            "field": "rationale",
+            "index": null
+          }
+        ]
+      },
+      "recommendation": {
+        "approach": "deterministic_automation",
+        "feasibility": "conditionally_feasible",
+        "rationale": "Automation is technically feasible given existing invoice, payment status, and email data, but due-date fields and payment-term rules are not yet confirmed, which are required to correctly identify overdue invoices. Human oversight must be retained, so a review step before sending reminders is needed.",
+        "conditions": [
+          "Confirm availability and format of invoice due-date fields or derive due dates from payment-term rules.",
+          "Validate payment-term rules for all customer segments.",
+          "Implement a human review checkpoint before email dispatch.",
+          "Ensure compliance with any regulatory requirements for overdue communications."
+        ],
+        "tool_disagreements": [
+          "Granite marked the solution as fully feasible, but without confirmed due-date data the approach is only conditionally feasible.",
+          "Granite assumed consistent payment terms, which is not verified; this introduces uncertainty that must be addressed."
+        ],
+        "delivery_estimate": null,
+        "pilot_size": null,
+        "execution_schedule": null
+      },
+      "proposed_requirements": [
+        {
+          "description": "Access to a reliable source of invoice due dates or a rule engine to calculate due dates from payment terms.",
+          "verification": "proposed_unverified"
+        },
+        {
+          "description": "Email service integration (SMTP or transactional email API) with ability to log send events.",
+          "verification": "proposed_unverified"
+        },
+        {
+          "description": "Scheduling/orchestration platform (e.g., cron, Airflow, serverless function) to run the overdue check daily.",
+          "verification": "proposed_unverified"
+        },
+        {
+          "description": "User interface for staff to review and approve automated reminders before sending.",
+          "verification": "proposed_unverified"
+        }
+      ],
+      "assumptions": [
+        "Payment terms are uniform or can be derived from existing data.",
+        "Customer email addresses are current and deliverable.",
+        "Existing systems can expose invoice and payment data via query or API."
+      ],
+      "missing_information": [
+        "Exact schema and availability of invoice due-date fields.",
+        "Detailed payment-term rules per customer or product line.",
+        "Regulatory or compliance policies for overdue invoice communications.",
+        "Timezone context for due dates and reminder scheduling.",
+        "Communication policy confirming one reminder per overdue invoice and any escalation steps."
+      ],
+      "operational_safeguards": [
+        {
+          "kind": "payment_reconciliation",
+          "proposal": "Before sending a reminder, verify the current payment status and ensure the invoice is still unpaid and overdue according to the confirmed due date.",
+          "verification": "proposed_unverified"
+        },
+        {
+          "kind": "duplicate_prevention",
+          "proposal": "Track reminders sent per invoice and enforce a rule to send only one reminder seven days after the overdue date.",
+          "verification": "proposed_unverified"
+        },
+        {
+          "kind": "bounded_retries",
+          "proposal": "If email send fails, retry a limited number of times with back‑off, without exceeding the single‑reminder policy.",
+          "verification": "proposed_unverified"
+        },
+        {
+          "kind": "failure_handling",
+          "proposal": "Log any delivery failures, notify a designated staff member, and create a task for manual follow‑up.",
+          "verification": "proposed_unverified"
+        }
+      ],
+      "kpis": [
+        {
+          "name": "Automation Coverage",
+          "definition": "Percentage of overdue invoices for which a reminder was sent automatically.",
+          "target": null,
+          "alert_threshold": null
+        },
+        {
+          "name": "Reminder Timeliness",
+          "definition": "Average elapsed time between the overdue date and the reminder being sent.",
+          "target": null,
+          "alert_threshold": null
+        },
+        {
+          "name": "Email Delivery Success Rate",
+          "definition": "Proportion of reminder emails that receive a successful delivery acknowledgment from the email service.",
+          "target": null,
+          "alert_threshold": null
+        },
+        {
+          "name": "Human Override Rate",
+          "definition": "Rate at which staff intervene to halt or modify an automated reminder.",
+          "target": null,
+          "alert_threshold": null
+        }
+      ],
+      "limitations": [
+        "Effectiveness depends on accurate due‑date data and payment‑term definitions.",
+        "Complex cases requiring judgment (e.g., disputed invoices) are not handled automatically.",
+        "Automation does not guarantee inbox placement; only send‑level success can be measured.",
+        "System outages could delay reminders unless redundancy is built."
+      ]
+    },
+    "risk": {
+      "schema_version": "risk_analysis.v1",
+      "risk_assessment": {
+        "overall_risk": "unknown",
+        "rationale": "The proposal involves deterministic automation of overdue‑invoice reminders but critical data (due‑date fields and payment‑term rules) are unconfirmed, and privacy, audit and regulatory considerations are only described at a high level. Without verified evidence of data availability, control implementation, or compliance review, the magnitude of residual risk cannot be established.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "original_intake/available_data",
+            "observation": "Invoice dates, payment status and customer email addresses are available; actual due‑date fields and payment‑term rules have not been confirmed."
+          },
+          {
+            "source_kind": "user_statement",
+            "reference": "business_analysis/requirements",
+            "observation": "Human review before send and audit trail are required."
+          },
+          {
+            "source_kind": "user_statement",
+            "reference": "architect_synthesis/key_conditions",
+            "observation": "Confirm due‑date fields, validate payment‑term rules, include human review step, ensure regulatory compliance."
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Missing due‑date data may cause reminders to be sent at incorrect times, leading to premature or missed notifications.",
+            "severity": "high",
+            "mitigation": "Require definitive confirmation of due‑date field existence and accurate payment‑term rule extraction before automation is enabled; fall back to manual process if unavailable.",
+            "proposed_owner": "Finance data owner"
+          },
+          {
+            "risk": "Incorrect calculation of overdue status could result in regulatory non‑compliance (e.g., unfair debt collection practices).",
+            "severity": "medium",
+            "mitigation": "Implement validation rules against statutory grace periods and maintain a compliance review checkpoint before deployment.",
+            "proposed_owner": "Legal/compliance lead"
+          },
+          {
+            "risk": "Customer email addresses are personally identifiable information (PII); automated emailing introduces privacy exposure risk.",
+            "severity": "medium",
+            "mitigation": "Encrypt email data at rest, enforce access controls, and include consent verification in the workflow; log each send for audit.",
+            "proposed_owner": "Information security officer"
+          },
+          {
+            "risk": "Human oversight step may be bypassed or insufficiently documented, reducing auditability.",
+            "severity": "medium",
+            "mitigation": "Design a mandatory approval UI that records reviewer identity, timestamp, and decision; integrate with audit logging system.",
+            "proposed_owner": "IT operations manager"
+          },
+          {
+            "risk": "System failures (e.g., dispatch API errors, bounce backs) could leave customers without reminder or generate duplicate emails.",
+            "severity": "low",
+            "mitigation": "Implement retry logic with bounded attempts, distinguish initial dispatch failures from post‑acceptance bounces, and define escalation procedures for repeated failures.",
+            "proposed_owner": "Application support team"
+          }
+        ],
+        "human_oversight": [
+          "Require a designated accounts‑receivable staff member to review the generated reminder list before send.",
+          "Log reviewer identity, timestamp, and any modifications made to the recipient list.",
+          "Periodically audit a sample of sent reminders against the audit trail to verify compliance."
+        ],
+        "governance_recommendations": [
+          "Conduct a data inventory to verify existence, accuracy, and ownership of due‑date fields and payment‑term rules.",
+          "Create a documented policy for email communications that includes consent, opt‑out handling, and retention periods.",
+          "Establish a formal incident response playbook for email dispatch failures and privacy breaches.",
+          "Define SLA metrics for the automation (e.g., % of reminders sent on schedule, false‑positive rate).",
+          "Perform a limited pilot with a controlled subset of invoices to validate timing logic and human‑review workflow before full rollout."
+        ],
+        "formal_compliance_assessment": "not_performed"
+      },
+      "risk_manageability": {
+        "score": null,
+        "justification": "No verifiable non‑model evidence (e.g., system records, documented test results) confirms that the required due‑date data, control implementations, or human‑review mechanisms are in place. Consequently a numeric readiness anchor cannot be assigned.",
+        "evidence": [
+          {
+            "source_kind": "user_statement",
+            "reference": "architect_synthesis/key_conditions",
+            "observation": "Conditional feasibility due to missing due‑date data; recommends confirmation of due‑date fields and payment‑term rules."
+          },
+          {
+            "source_kind": "user_statement",
+            "reference": "business_analysis/requirements",
+            "observation": "Human review before send and audit trail are required."
+          }
+        ],
+        "missing_information": [
+          "Verified existence and format of due‑date fields in the invoicing system.",
+          "Documented payment‑term rule definitions and their mapping to due dates.",
+          "Evidence of implemented human‑review UI and audit‑log integration.",
+          "Results of any pilot or test runs demonstrating correct timing of reminders.",
+          "Defined calculation rule (e.g., issue date + term days = due date) and time‑zone handling.",
+          "Policy for handling partial payments or disputes prior to reminder generation."
+        ]
+      },
+      "assumptions": [
+        "The invoice issue date, payment status, and customer email fields are reliably accessible to the automation.",
+        "Stakeholders will provide the missing due‑date and payment‑term information before any production deployment.",
+        "Human oversight will be enforced through a separate approval interface rather than relying on implicit checks."
+      ],
+      "missing_information": [
+        "Confirmed technical schema for due‑date fields and any related business rules.",
+        "Evidence of data protection measures for customer email addresses.",
+        "Details of the intended audit‑trail storage mechanism and retention policy."
+      ],
+      "limitations": [
+        "All evidence is based on user statements; no system records or independent verification were provided.",
+        "The analysis cannot assess actual model or algorithm performance because the approach is deterministic.",
+        "Regulatory impact is inferred from generic industry practice; specific jurisdictional requirements were not supplied."
+      ]
+    }
+  },
+  "lead_output_matches_user_attachment": true,
+  "tool_input_output_match_user_message": true
+}

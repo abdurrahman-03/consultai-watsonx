@@ -1,0 +1,15 @@
+{
+  "schema_version": "assessment_request.v1",
+  "industry": "Retail",
+  "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+  "desired_outcome": "Reduce manual work involved in sending invoice reminders.",
+  "organization_size": null,
+  "existing_technology": null,
+  "available_data": "Invoice dates, payment status and customer email addresses. The availability of explicit due dates or payment terms has not been verified.",
+  "budget": null,
+  "timeline": null,
+  "regulatory_considerations": null,
+  "current_operational_challenges": null,
+  "constraints": null,
+  "notes": null
+}

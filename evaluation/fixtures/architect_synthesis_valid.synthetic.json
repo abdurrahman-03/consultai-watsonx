@@ -1,0 +1,52 @@
+{
+  "schema_version": "architect_synthesis.v1",
+  "supplied_facts": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "objectives": "Reduce manual reminder work",
+    "available_data": "Invoice dates, payment status, customer email addresses",
+    "constraints": "",
+    "verification": "user_supplied_unverified"
+  },
+  "granite_findings": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "11111111-1111-4111-8111-111111111111",
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "feasible",
+    "quotes": [
+      {"field": "rationale", "quote": "A fixed reminder rule can use deterministic automation."},
+      {"field": "assumptions", "quote": "Payment status is current"},
+      {"field": "limitations", "quote": "Actual client systems have not been inspected"}
+    ]
+  },
+  "recommendation": {
+    "approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "Prefer the existing billing, scheduling and email capabilities if the required rule and data are confirmed.",
+    "conditions": ["Confirm due dates or payment terms, timezone, payment reconciliation and communication policy."],
+    "tool_disagreements": ["Granite labels the case feasible; feasibility remains conditional because data availability and safeguards are unverified."],
+    "delivery_estimate": null,
+    "pilot_size": null,
+    "execution_schedule": null
+  },
+  "proposed_requirements": [
+    {"description": "Confirm a unique invoice identifier and actual due date or payment terms; creation date alone is insufficient.", "verification": "proposed_unverified"}
+  ],
+  "assumptions": ["Access to the existing platforms can be authorized; this has not been checked."],
+  "missing_information": [
+    "Confirm invoice due dates or payment terms and the exact reminder eligibility rule.",
+    "Confirm the business timezone before choosing a schedule.",
+    "Confirm payment/dispute reconciliation, email infrastructure and communication-policy requirements."
+  ],
+  "operational_safeguards": [
+    {"kind": "payment_reconciliation", "proposal": "Recheck payment and dispute state immediately before sending; suppress ineligible reminders.", "verification": "proposed_unverified"},
+    {"kind": "duplicate_prevention", "proposal": "Use an idempotency key per invoice and reminder rule so repeated runs cannot send duplicate reminders.", "verification": "proposed_unverified"},
+    {"kind": "bounded_retries", "proposal": "Apply a limited retry policy with idempotency protection; confirm limits before implementation.", "verification": "proposed_unverified"},
+    {"kind": "failure_handling", "proposal": "Record failures and escalate unresolved sends for human review.", "verification": "proposed_unverified"}
+  ],
+  "kpis": [
+    {"name": "Provider acceptance rate", "definition": "Accepted send requests divided by attempted send requests; acceptance does not establish inbox delivery.", "target": null, "alert_threshold": null}
+  ],
+  "limitations": ["This is advisory analysis, not verification of client data, compliance or production readiness. Numeric choices require baseline and scope confirmation."]
+}

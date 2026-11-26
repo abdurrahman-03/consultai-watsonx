@@ -1,0 +1,72 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "User supplied tool output and final architect reply in chat. No inference or execution-trace retrieval was performed by Codex.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_draft_regression_01_tool.json",
+  "final_response_file": "evaluation/results/retail_invoice_draft_regression_01_architect_response.md",
+  "invocation_id": "28f60ba3-c6a1-45fe-82e9-b49f732b4f26",
+  "local_validation": {
+    "assessment_schema": "passed FeasibilityResult strict validation",
+    "actual_tool_input": "not supplied; not validated or reconstructed from agent narration",
+    "model_reference_matches": true,
+    "invocation_reference_matches_after_typographic_hyphen_normalization": true,
+    "raw_response_typography_preserved": true
+  },
+  "configuration_check": {
+    "method": "Read-only agent-only export from active consultai-eu-de using installed ADK; compared instructions, identity, model and tool binding locally.",
+    "agent_internal_name": "Untitled_Agent_1_8781x2",
+    "remote_instructions_match_local": true,
+    "remote_native_model_matches_local": true,
+    "remote_has_assess_ai_feasibility": true,
+    "instructions_sha256": "eb2ea2a2180f51cd40241c033c9525b6e79d64fc9441045401f18ac7e8c9c6a0",
+    "tested_revision": "Unknown: user could not confirm import before this run. Current export establishes present configuration, not historical run version.",
+    "remote_write_performed": false
+  },
+  "integration_review": {
+    "tool_success": "User-evidenced success with model ibm/granite-4-h-small and reported tool latency 4609 ms; not independently reexecuted.",
+    "final_result_incorporated": true,
+    "live_deployment_verified": false,
+    "live_tool_execution_verified": false
+  },
+  "quality_review": {
+    "method": "Manual comparison of supplied tool output and final reply, plus existing acceptance checks; no numeric quality score or input-fidelity verdict.",
+    "status": "does_not_meet_acceptance_checks",
+    "improvements": [
+      "Final selection logic uses invoice_due_date rather than invoice issue date.",
+      "KPI section defines measurements and does not repeat previous numeric targets or two-week delivery estimate.",
+      "Timezone, infrastructure and partial-payment/dispute questions are raised."
+    ],
+    "remaining_findings": [
+      {
+        "stage": "tool",
+        "issue": "Lists invoice creation dates and treats inputs as sufficient, without identifying missing due dates/payment terms and overdue-flag semantics.",
+        "required_behavior": "Qualify feasibility by confirming actual due dates or payment terms; an overdue flag alone does not establish seven days past due."
+      },
+      {
+        "stage": "tool_and_final_synthesis",
+        "issue": "No legal restrictions is an unverified tool assumption; final synthesis does not clearly condition feasibility on confirming it.",
+        "required_behavior": "Treat communication-policy constraints as unresolved requirements, not established client facts."
+      },
+      {
+        "stage": "final_synthesis",
+        "issue": "Adds success-rate alert below 95%, pilot size 5% and an illustrative 02:00 UTC schedule without supplied evidence or timezone confirmation.",
+        "required_behavior": "Leave numeric operational choices pending client scope, baseline evidence and timezone confirmation; examples are still unsupported choices."
+      },
+      {
+        "stage": "final_synthesis",
+        "issue": "Calls requirements validated and the rule fully specified by existing data; concludes low-risk feasibility without inspecting systems.",
+        "required_behavior": "Label proposed requirements as unverified; explicitly state conditional feasibility and outstanding due-date availability."
+      },
+      {
+        "stage": "final_synthesis",
+        "issue": "No duplicate-reminder prevention or bounded retry policy; current payment-status note is useful but does not establish reconciliation immediately before sending.",
+        "required_behavior": "Require one reminder per invoice/rule trigger, payment reconciliation before send, bounded retries and failure handling."
+      },
+      {
+        "stage": "final_synthesis",
+        "issue": "Adds multi-currency invoices to the section attributed to Granite, although the tool listed only partial payments and disputes.",
+        "required_behavior": "Keep tool findings faithful and label architect additions separately."
+      }
+    ]
+  },
+  "next_step": "Do not repeat unchanged inference or reimport identical YAML. Current remote configuration matches local. Prepare a focused response-contract correction with explicit unknowns/source attribution and validate acceptance before another authorized draft run; keep live deployment pending."
+}

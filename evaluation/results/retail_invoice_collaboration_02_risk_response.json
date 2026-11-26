@@ -1,0 +1,110 @@
+{
+  "schema_version": "risk_analysis.v1",
+  "risk_assessment": {
+    "overall_risk": "unknown",
+    "rationale": "The request involves deterministic automation of overdue‑invoice reminders, but key data (due‑date fields, payment‑term rules) and governance artifacts (ownership, audit, incident response) are missing, preventing a confident risk rating.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/available_data",
+        "observation": "Invoice dates, payment status and customer email addresses are available; actual due‑date fields and payment‑term rules have not been confirmed."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/constraints",
+        "observation": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "business_analysis/business_analysis/requirements",
+        "observation": "Human oversight step to review or approve reminders before dispatch; audit trail of reminders sent and any manual overrides; compliance with data privacy regulations for customer email usage."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Inaccurate due‑date calculation could trigger reminders too early or too late, violating the business rule and potentially damaging customer relationships.",
+        "severity": "medium",
+        "mitigation": "Require a validated due‑date field or a deterministic calculation logic before deployment; include a pre‑run validation step.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Use of customer email addresses without confirmed consent may breach data‑privacy regulations (e.g., GDPR, CCPA).",
+        "severity": "medium",
+        "mitigation": "Document consent status; integrate with a privacy‑compliant email service; log consent metadata.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Human‑oversight step could be bypassed or become a bottleneck, reducing the intended control.",
+        "severity": "low",
+        "mitigation": "Implement mandatory approval workflow with audit logging; assign clear reviewer role and escalation path.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Lack of audit trail for sent reminders may hinder compliance reporting and dispute resolution.",
+        "severity": "low",
+        "mitigation": "Log each reminder dispatch with timestamp, invoice ID, recipient, and reviewer action; store logs in tamper‑evident storage.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "System integration failures (e.g., inability to fetch invoice data) could cause missed reminders.",
+        "severity": "medium",
+        "mitigation": "Add retry logic, monitoring alerts, and fallback notification to staff when data fetch fails.",
+        "proposed_owner": null
+      }
+    ],
+    "human_oversight": [
+      "Reviewer must approve reminder content before email is sent.",
+      "Periodic audit of reminder logs to verify compliance with the 7‑day rule.",
+      "Exception handling process for cases where due‑date cannot be computed."
+    ],
+    "governance_recommendations": [
+      "Confirm availability and reliability of invoice due‑date fields or define a deterministic due‑date calculation method.",
+      "Document and verify customer consent for email communications.",
+      "Establish a dedicated project sponsor and implementation owner.",
+      "Define a detailed incident‑response plan for reminder failures or privacy breaches.",
+      "Implement an audit‑trail storage mechanism with retention policy aligned to regulatory requirements."
+    ],
+    "formal_compliance_assessment": "not_performed"
+  },
+  "risk_manageability": {
+    "score": 25,
+    "justification": "Material risks have been identified and high‑level mitigation ideas are proposed, but concrete owners, implemented controls, and documented review processes are missing, so only a weak manageability anchor is supported.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "business_analysis/business_analysis/requirements",
+        "observation": "Human oversight step, audit trail, and privacy compliance are required."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "assessment_request/constraints",
+        "observation": "Retain human oversight; due‑date based reminder timing."
+      }
+    ],
+    "missing_information": [
+      "Identified risk owners for each listed risk.",
+      "Documented and tested human‑oversight workflow with approval logging.",
+      "Validated due‑date field availability and calculation logic.",
+      "Evidence of privacy‑consent records for customer email addresses.",
+      "Incident‑response and escalation procedures for reminder failures.",
+      "Monitoring and alerting design for integration failures."
+    ]
+  },
+  "assumptions": [
+    "Invoice due‑date fields will be made available and are accurate.",
+    "Payment‑term rules can be programmatically derived or stored.",
+    "Customer email addresses are current and consent for electronic communications exists."
+  ],
+  "missing_information": [
+    "Confirmed sponsor or executive owner for the automation project.",
+    "Allocated development and operations resources for building and maintaining the workflow.",
+    "Detailed volume metrics for invoices and overdue cases.",
+    "Exact due‑date calculation logic and payment‑term rule specifications.",
+    "Integration details of the finance system storing invoice data."
+  ],
+  "limitations": [
+    "Analysis relies solely on user‑provided statements; no documents, system records, or verified data were reviewed.",
+    "Quantitative benefit estimates (e.g., hours saved, cost reduction) are unavailable.",
+    "Risk scores are provisional and based on heuristic judgment rather than empirical testing."
+  ]
+}

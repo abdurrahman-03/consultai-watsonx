@@ -1,0 +1,81 @@
+{
+  "publication_date": "2026-11-26",
+  "scope": "Metadata-only publication derivatives of retained historical records. No inference, reclassification, model-content repair or new evaluation.",
+  "originals": "Unmodified records remain in the original private watsonx checkout; they are not part of the new Git history.",
+  "hash_policy": "Hash references in publication copies refer to included published bytes. Original and publication file hashes are listed below. Raw telemetry hashes still refer to private raw captures.",
+  "modified_files": [
+    {
+      "path": "evaluation/results/portfolio_api_smoke_01_review.json",
+      "original_sha256": "e18b1294f38fd57489c82d4cd2afa4680acac69e17684368b01ee42de21700ba",
+      "published_sha256": "7978cf78ab638c83119e8e950603fd0e624323f9b88774f3df0472a9f1c8f7a7",
+      "changes": [
+        "preflight.watsonx_project_id",
+        "preflight.instance_id"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_collaboration_01_review.json",
+      "original_sha256": "31fdc698cfae50c6ceb2b421028c2eb986e692cc777c5042a08d37a9d28a2e05",
+      "published_sha256": "2d41770614b1a187546d45d38aec6e41c307b0f393ffc565e53dc7fb81ae0591",
+      "changes": [
+        "publication hash reference: sha256.trace_observations"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_collaboration_01_trace_observations.json",
+      "original_sha256": "3d6bdc63d8abcde3d677d3adfb1f50583e2067d95245339140bed434c41e208e",
+      "published_sha256": "233aa752adee18fcb3649a4735b1259b3fd9e50248afcd120203cd646a887fbb",
+      "changes": [
+        "raw_trace_private_path"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_collaboration_02_review.json",
+      "original_sha256": "fe5109c8b8d19039468af132d681abb1835144190f13955b98831c50fd8bea97",
+      "published_sha256": "8250707972d5b192cf9aa80cc8bb86a2214723a40fd63a7080a617e1e054a4a9",
+      "changes": [
+        "publication hash reference: sha256.trace_observations"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_collaboration_02_trace_observations.json",
+      "original_sha256": "2a20dc4fd78c0b46068a4ad38e903d53e144106a0f8b56bbf2c34a9f193bcbdd",
+      "published_sha256": "105e0fcfbac5303b911d14403628b732435340bdcc0656877057f497853bb231",
+      "changes": [
+        "raw_trace_private_path"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_collaboration_03_review.json",
+      "original_sha256": "d0e03e81880e0834c3a02740f750fa430b33a41187eb498c875d91bbcc74d435",
+      "published_sha256": "de8f1da924ad5d0b890f73df16749825fd2aa8f010d6db5d74b8b9b00998aca9",
+      "changes": [
+        "publication hash reference: sha256.trace_observations"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_collaboration_03_trace_observations.json",
+      "original_sha256": "51bd98100dbb8fc1b8a19fa1185c46028fffc83d7188bcee90e2fc5f8ec072b3",
+      "published_sha256": "e1a5ba23db080207a8acd72eec21fce74df9d22b19b2503fada044e86262e1fe",
+      "changes": [
+        "raw_trace_private_path"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_runtime_v2_01_review.json",
+      "original_sha256": "36482d68d77ab074a394489fe288494caf501efb7d1778998e870b1fb20b15af",
+      "published_sha256": "9c8afb9aa4d16dfe74250a72e1a73a9b9f946d3f61103e9cf24f9b83cd5e388b",
+      "changes": [
+        "publication hash reference: tool_evidence_sha256"
+      ]
+    },
+    {
+      "path": "evaluation/results/retail_invoice_runtime_v2_01_tool.json",
+      "original_sha256": "7e4258d4c7c790b45be564bcfc57e2424ceb644674a26c94739002c335c4721c",
+      "published_sha256": "8a0e2235796cf9c3cf48f55b9d54e87348142ce21c438bdc42959205751b58fd",
+      "changes": [
+        "evidence.response_attachment"
+      ]
+    }
+  ]
+}

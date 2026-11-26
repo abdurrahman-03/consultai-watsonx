@@ -1,0 +1,4 @@
+# Hosted tool dependencies; ADK decorators/connections are supplied by the tool runtime.
+ibm-watsonx-ai==1.9.1
+httpx==0.28.1
+pydantic==2.14.4

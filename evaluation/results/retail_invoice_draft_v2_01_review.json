@@ -1,0 +1,54 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "User supplied actual tool arguments, output and architect JSON in the ongoing draft-preview workflow. Validated locally from those files; no independent service execution or trace retrieval.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_draft_v2_01_tool.json",
+  "response_file": "evaluation/results/retail_invoice_draft_v2_01_response.json",
+  "resolved_references_file": "evaluation/results/retail_invoice_draft_v2_01_resolved_references.json",
+  "tool_evidence_sha256": "4e841ca447f3754c010e398bccecaf49e7ae8673fbc16b11655d9ed2b955f49e",
+  "response_sha256": "ef633ce8aaf028780fa7f30e702d85018184e42469008023c86acf4a4caafdef",
+  "model_id": "ibm/granite-4-h-small",
+  "invocation_id": "0e71293e-b960-4e3d-8d96-bbb5cd2781fc",
+  "reported_tool_latency_ms": 5350,
+  "automated_checks": {
+    "actual_input_hosted_schema": "passed",
+    "tool_assessment_hosted_schema": "passed",
+    "v2_response_and_invoice_policy": "passed",
+    "actual_arguments_and_supplied_facts_match": true,
+    "source_metadata_and_conclusions_match": true,
+    "source_references_resolved": 3,
+    "raw_records_changed_during_resolution": false,
+    "proposed_verification_labels": "passed",
+    "numeric_choices_and_retry_limits": "passed",
+    "due_date_payment_terms_and_timezone_confirmations": "present",
+    "all_four_invoice_safeguards": "present"
+  },
+  "human_review": {
+    "scope": "Manual review for a synthetic technical integration smoke case, not a client-ready implementation or compliance review.",
+    "draft_integration_evidence": "accepted from supplied tool execution and validated synthesis; this establishes draft evidence, not live deployment",
+    "client_report_acceptance": "not established",
+    "improvements": [
+      "Conditional feasibility and disagreements explicitly qualify Granite claims.",
+      "Data and safeguard proposals remain unverified, with due-date/timezone and communication-policy gaps visible.",
+      "All four safeguard proposals address their named operational needs without an invented retry count.",
+      "Delivery KPI now refers to provider delivery events rather than claiming recipient-inbox placement."
+    ],
+    "caveats": [
+      {
+        "issue": "One proposed requirement conflates the overdue definition with the reminder delay: considered overdue (e.g., 7 days after due date).",
+        "required_clarification": "Confirm the actual due date/payment terms and distinguish overdue onset from sending a reminder seven days later. State this explicitly in the next live smoke input and before producing any client implementation logic."
+      },
+      {
+        "issue": "Provider delivery-event meaning and availability still require validation; no real delivery telemetry or performance baseline has been inspected.",
+        "required_clarification": "Treat the KPI as a proposed metric, confirm available event semantics, and do not equate delivery events with inbox placement."
+      }
+    ],
+    "no_numeric_quality_score_assigned": true
+  },
+  "stage_status": {
+    "draft_structured_synthesis_validated": true,
+    "live_deployment_verified": false,
+    "live_tool_execution_verified": false,
+    "specialist_collaboration_verified": false
+  },
+  "next_step": "Do not repeat this passed draft record. Configure live connection credentials privately, confirm actual target/access/allowance, deploy the existing architect and run one authorized deployed-chat smoke case with explicit overdue/reminder timing. Capture live version/environment evidence and actual tool arguments/output/final JSON for validation and semantic review."
+}

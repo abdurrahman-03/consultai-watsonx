@@ -1,0 +1,134 @@
+{
+  "schema_version": "architect_synthesis.v2",
+  "supplied_facts": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "objectives": "Reduce manual reminder work.",
+    "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+    "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date.",
+    "verification": "user_supplied_unverified"
+  },
+  "granite_findings": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "411305ce-5ef3-427f-a270-700b98135f4f",
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "feasible",
+    "references": [
+      {
+        "field": "recommended_approach",
+        "index": null
+      },
+      {
+        "field": "feasibility",
+        "index": null
+      },
+      {
+        "field": "rationale",
+        "index": null
+      }
+    ]
+  },
+  "recommendation": {
+    "approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "Automation is technically feasible given existing invoice, payment status, and email data, but due-date fields and payment-term rules are not yet confirmed, which are required to correctly identify overdue invoices. Human oversight must be retained, so a review step before sending reminders is needed.",
+    "conditions": [
+      "Confirm availability and format of invoice due-date fields or derive due dates from payment-term rules.",
+      "Validate payment-term rules for all customer segments.",
+      "Implement a human review checkpoint before email dispatch.",
+      "Ensure compliance with any regulatory requirements for overdue communications."
+    ],
+    "tool_disagreements": [
+      "Granite marked the solution as fully feasible, but without confirmed due-date data the approach is only conditionally feasible.",
+      "Granite assumed consistent payment terms, which is not verified; this introduces uncertainty that must be addressed."
+    ],
+    "delivery_estimate": null,
+    "pilot_size": null,
+    "execution_schedule": null
+  },
+  "proposed_requirements": [
+    {
+      "description": "Access to a reliable source of invoice due dates or a rule engine to calculate due dates from payment terms.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Email service integration (SMTP or transactional email API) with ability to log send events.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Scheduling/orchestration platform (e.g., cron, Airflow, serverless function) to run the overdue check daily.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "User interface for staff to review and approve automated reminders before sending.",
+      "verification": "proposed_unverified"
+    }
+  ],
+  "assumptions": [
+    "Payment terms are uniform or can be derived from existing data.",
+    "Customer email addresses are current and deliverable.",
+    "Existing systems can expose invoice and payment data via query or API."
+  ],
+  "missing_information": [
+    "Exact schema and availability of invoice due-date fields.",
+    "Detailed payment-term rules per customer or product line.",
+    "Regulatory or compliance policies for overdue invoice communications.",
+    "Timezone context for due dates and reminder scheduling.",
+    "Communication policy confirming one reminder per overdue invoice and any escalation steps."
+  ],
+  "operational_safeguards": [
+    {
+      "kind": "payment_reconciliation",
+      "proposal": "Before sending a reminder, verify the current payment status and ensure the invoice is still unpaid and overdue according to the confirmed due date.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "duplicate_prevention",
+      "proposal": "Track reminders sent per invoice and enforce a rule to send only one reminder seven days after the overdue date.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "bounded_retries",
+      "proposal": "If email send fails, retry a limited number of times with back‑off, without exceeding the single‑reminder policy.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "failure_handling",
+      "proposal": "Log any delivery failures, notify a designated staff member, and create a task for manual follow‑up.",
+      "verification": "proposed_unverified"
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Automation Coverage",
+      "definition": "Percentage of overdue invoices for which a reminder was sent automatically.",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Reminder Timeliness",
+      "definition": "Average elapsed time between the overdue date and the reminder being sent.",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Email Delivery Success Rate",
+      "definition": "Proportion of reminder emails that receive a successful delivery acknowledgment from the email service.",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Human Override Rate",
+      "definition": "Rate at which staff intervene to halt or modify an automated reminder.",
+      "target": null,
+      "alert_threshold": null
+    }
+  ],
+  "limitations": [
+    "Effectiveness depends on accurate due‑date data and payment‑term definitions.",
+    "Complex cases requiring judgment (e.g., disputed invoices) are not handled automatically.",
+    "Automation does not guarantee inbox placement; only send‑level success can be measured.",
+    "System outages could delay reminders unless redundancy is built."
+  ]
+}

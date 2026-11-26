@@ -1,0 +1,66 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "User supplied actual tool arguments, output and final JSON after reporting successful update of the existing architect. Draft context is user-evidenced; no independent inference or trace retrieval was performed.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_draft_structured_01_tool.json",
+  "response_file": "evaluation/results/retail_invoice_draft_structured_01_response.json",
+  "tool_evidence_sha256": "40e510626b80c3bbdc46e1c08f96e88493a7f15cc70fa37c226b61db64fda6e2",
+  "response_sha256": "521b8129c466de670038a85ac7ab9741f9fdc50517c3575cbfbfd62ca2499d30",
+  "invocation_id": "e15a1eb5-1037-497d-bc19-a47b3a0c267e",
+  "model_id": "ibm/granite-4-h-small",
+  "reported_tool_latency_ms": 4613,
+  "checks": {
+    "actual_input_hosted_schema": "passed",
+    "tool_assessment_hosted_schema": "passed",
+    "architect_synthesis_schema": "passed",
+    "supplied_facts_match_actual_arguments": true,
+    "source_model_invocation_and_conclusions_match": true,
+    "all_four_safeguard_kinds_present": true,
+    "structured_numeric_choices_null": true,
+    "validator_status": "rejected",
+    "first_validator_failure": "tool_quote_mismatch",
+    "notes": "Validator fails at the first mismatch. Remaining issues were diagnosed separately without changing the supplied response."
+  },
+  "findings": [
+    {
+      "issue": "Seven list-valued source fields were joined into strings instead of quoting a single original list item.",
+      "fields": [
+        "data_requirements",
+        "architecture_components",
+        "implementation_steps",
+        "limitations",
+        "missing_information",
+        "risks",
+        "technical_kpis"
+      ],
+      "assessment": "The joined content is largely faithful, but the exact quotation boundary contract is violated. The rationale quote matches."
+    },
+    {
+      "issue": "Missing-information list does not explicitly request due dates or payment terms; timezone confirmation is present.",
+      "assessment": "Template placeholders containing due date do not establish its availability. Also distinguish the reminder delay from the definition of overdue."
+    },
+    {
+      "issue": "Bounded retry proposal invents an example retry count of three.",
+      "assessment": "The earlier generic quantity screen did not cover bare retry counts. A targeted check now rejects numeric literals in bounded-retry proposals; word-based quantities still require human review."
+    },
+    {
+      "issue": "Communication-policy requirements and email outcome telemetry remain unconfirmed.",
+      "assessment": "Confirm applicable communication policy and available delivery/bounce signals before implementation or claiming delivery success. No legal or compliance determination is made here."
+    }
+  ],
+  "local_follow_up": {
+    "changes": [
+      "Clarified single-item quotations with a concrete formatting illustration and a request for only one to three relevant quotes.",
+      "Required separate due-date/payment-term and communication-policy confirmation; clarified reminder delay versus overdue definition.",
+      "Explicitly deferred retry counts and added a targeted numeric-retry rejection check.",
+      "Added four regression test cases, including rejection of the unchanged real structured response."
+    ],
+    "backend_tests_passed": 67,
+    "schema_sync_check": "passed",
+    "raw_records_modified_for_acceptance": false,
+    "latest_prompt_imported_by_codex": false,
+    "behavior_after_follow_up_verified": false
+  },
+  "live_deployment_verified": false,
+  "live_tool_execution_verified": false,
+  "next_step": "Reconcile remote edits, import the new local prompt refinements, then run one authorized fresh draft test after access/allowance checks. Preserve and validate actual new input/output/final JSON; require human review before live deployment."
+}

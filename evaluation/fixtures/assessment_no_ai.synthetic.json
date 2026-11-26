@@ -1,0 +1,102 @@
+{
+  "provenance": "Entirely synthetic contract fixture. No IBM execution or client validation; ratings and records are fictional.",
+  "request": {
+    "schema_version": "assessment_request.v1",
+    "industry": "Retail",
+    "business_problem": "Staff manually compare stock levels with fixed reorder thresholds and notify purchasing.",
+    "desired_outcome": "Reduce repetitive stock checks while keeping purchasing approval with staff.",
+    "existing_technology": "An inventory system with a documented export and notification interface.",
+    "available_data": "Item identifiers, current stock and approved reorder thresholds.",
+    "constraints": "Use the existing inventory system and retain human approval."
+  },
+  "draft": {
+    "schema_version": "consulting_draft.v1",
+    "executive_summary": "Investigate the existing inventory system's threshold notification capability. Fixed rules appear appropriate; AI has no identified advantage for this scope.",
+    "business_analysis": {
+      "problem_summary": "Staff perform repetitive stock-threshold comparisons before notifying purchasing.",
+      "objectives": ["Reduce repetitive checks while retaining purchasing approval."],
+      "stakeholders": ["Purchasing staff", "Inventory system owner"],
+      "requirements": ["Use approved thresholds and identify the item requiring review."],
+      "expected_benefits": ["Potential reduction in manual comparison effort, pending measurement."],
+      "business_kpis": [{
+        "name": "Manual checking effort",
+        "definition": "Staff time spent on threshold checks during an agreed observation period; collect a baseline before setting a target.",
+        "target": null,
+        "alert_threshold": null
+      }],
+      "ai_value_assessment": {
+        "decision": "prefer_simpler_automation",
+        "rationale": "The decision rule is explicit and does not require prediction or language generation."
+      }
+    },
+    "readiness_input": {
+      "schema_version": "readiness_input.v1",
+      "dimensions": {
+        "business_value": {
+          "score": 50,
+          "justification": "The fictional intake establishes recurring work and an agreed outcome; measurement and cost reasoning are only partly developed.",
+          "evidence": [{"source_kind": "user_statement", "reference": "synthetic://stock/intake/value", "observation": "The fictional owner describes repeated checking and agrees that manual effort should be measured."}],
+          "missing_information": []
+        },
+        "data_readiness": {
+          "score": 50,
+          "justification": "The fictional sample is accessible and relevant; known coverage issues have an identified repair path.",
+          "evidence": [{"source_kind": "document", "reference": "synthetic://stock/sample-review", "observation": "A fictional sample contains the required fields, with a documented correction task for incomplete item coverage."}],
+          "missing_information": []
+        },
+        "technical_feasibility": {
+          "score": 50,
+          "justification": "Documented interfaces and isolated checks support the capabilities; end-to-end integration remains untested.",
+          "evidence": [{"source_kind": "document", "reference": "synthetic://stock/interface-review", "observation": "Fictional interface notes support exports and notifications and describe isolated checks only."}],
+          "missing_information": []
+        },
+        "organizational_readiness": {
+          "score": 50,
+          "justification": "A fictional sponsor and owner are identified; capacity and support arrangements are partly established.",
+          "evidence": [{"source_kind": "user_statement", "reference": "synthetic://stock/intake/ownership", "observation": "The fictional purchasing sponsor and inventory owner accept initial responsibility; support allocation is still partial."}],
+          "missing_information": []
+        },
+        "risk_manageability": {
+          "score": 50,
+          "justification": "Fictional risk owners and proposed controls exist; implementation and residual-risk review are incomplete.",
+          "evidence": [{"source_kind": "document", "reference": "synthetic://stock/risk-notes", "observation": "Fictional review notes assign stale-input and duplicate-notification risks to an owner, with controls proposed but untested."}],
+          "missing_information": []
+        }
+      }
+    },
+    "technical_assessment": {
+      "recommended_approach": "deterministic_automation",
+      "feasibility": "conditionally_feasible",
+      "rationale": "Evaluate the inventory system's existing rule and notification features before adding custom components.",
+      "conditions": ["Confirm representative end-to-end behavior and operational ownership before rollout."],
+      "alternative_approaches": ["no_change"],
+      "data_requirements": ["Current stock, approved thresholds and stable item identifiers."],
+      "recommended_technologies": ["Existing inventory platform, subject to capability checks."],
+      "architecture_components": ["Threshold comparison", "Duplicate-safe notification", "Human purchasing review"],
+      "technical_kpis": [],
+      "implementation_complexity": "unknown",
+      "architect_synthesis": null,
+      "architect_disagreements": []
+    },
+    "risk_assessment": {
+      "overall_risk": "unknown",
+      "rationale": "Residual risk cannot be characterized before the proposed controls and workflow are reviewed.",
+      "evidence": [],
+      "risks": [{"risk": "Stale stock or duplicate notifications could mislead purchasing.", "severity": "unknown", "mitigation": "Check input freshness, suppress duplicates and retain human approval.", "proposed_owner": null}],
+      "human_oversight": ["Purchasing staff review notifications before ordering."],
+      "governance_recommendations": ["Assign ownership for threshold updates and incident handling."],
+      "formal_compliance_assessment": "not_performed"
+    },
+    "implementation_roadmap": [{
+      "phase": "Confirm and test",
+      "objective": "Validate the proposed rule-based workflow.",
+      "tasks": ["Review representative inputs and test notification behavior."],
+      "deliverables": ["Reviewed workflow, observed baseline and pilot acceptance criteria."],
+      "estimated_duration": null
+    }],
+    "recommendations": ["Confirm the existing platform capability with the inventory owner before implementation."],
+    "assumptions": ["The fictional statements and documents accurately describe the proposed scope; this has not been verified."],
+    "missing_information": ["Confirm pilot acceptance criteria and the residual-risk decision."],
+    "limitations": ["Synthetic advisory draft only. Source claims, benefits, controls and client systems have not been verified; no native agent execution is evidenced."]
+  }
+}

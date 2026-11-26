@@ -1,0 +1,23 @@
+{
+  "operation": "read_only_trace_observations",
+  "trace_id": "2f281f460f84a801a1b07638f79464fe",
+  "session_id": "57982569-b4a0-44b2-9bad-0ad0a6bdda0f",
+  "environment": "consultai-eu-de",
+  "selection": "latest lead_consultant trace by timestamp",
+  "inference_performed": false,
+  "status": "success",
+  "raw_trace_private_path": "[private local path omitted from publication copy]",
+  "raw_trace_sha256": "6c04611e977f45e0a876c5265ece75b6c4e00cd0fbc36fde6fa9073c7d231931",
+  "observations_count": 83,
+  "pagination_meta": [
+    {
+      "cursor": null
+    }
+  ],
+  "output_versions": {
+    "business_analysis.v1": 3,
+    "architect_synthesis.v2": 3,
+    "risk_analysis.v1": 3,
+    "consulting_draft.v1": 2
+  }
+}

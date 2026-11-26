@@ -1,0 +1,50 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "Actual arguments/output supplied in chat; attached architect response copied byte-for-byte. User explicitly confirmed builder preview/draft. No independent inference, remote update or trace retrieval performed.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_runtime_v2_01_tool.json",
+  "response_file": "evaluation/results/retail_invoice_runtime_v2_01_response.json",
+  "resolved_references_file": "evaluation/results/retail_invoice_runtime_v2_01_resolved_references.json",
+  "response_sha256": "bb1795c1882dc75dfdeb0966815886503f9da48f0b2e08b8d6ee705391c96f91",
+  "tool_evidence_sha256": "8a0e2235796cf9c3cf48f55b9d54e87348142ce21c438bdc42959205751b58fd",
+  "model_id": "ibm/granite-4-h-small",
+  "invocation_id": "967fbc10-0c0a-4738-b6b6-cb94f1d73c8d",
+  "reported_tool_latency_ms": 4496,
+  "automated_checks": {
+    "hosted_tool_input_and_assessment_schemas": "passed",
+    "initial_cli_result": "invalid_synthesis_schema: v2 reference allowlist omitted actual scalar conclusion fields",
+    "local_schema_fix": "Added recommended_approach and feasibility to the v2 reference vocabulary. They already exist as actual scalar fields and duplicated source conclusions. Legacy v1 vocabulary is unchanged; exact runtime resolution and index checks remain required.",
+    "cli_result_after_fix": "passed without editing the response",
+    "input_and_source_metadata_matching": "passed",
+    "source_references_resolved": 3,
+    "numeric_targets_in_architect_output": "all null; raw Granite targets were not propagated",
+    "invoice_safeguards_and_confirmations": "passed",
+    "backend_tests_passed": 87,
+    "schema_sync_and_adk_validation": "passed"
+  },
+  "human_review": {
+    "client_report_acceptance": "not established; caveats remain",
+    "findings": [
+      {
+        "stage": "tool_and_architect_assumptions",
+        "issue": "Both repeat the assumption that due dates can be derived from invoice dates when not stored.",
+        "required_clarification": "Invoice date alone is insufficient. Require an explicit due date or confirmed payment terms and applicable calculation rules. Keep feasibility conditional and do not calculate using invented terms."
+      },
+      {
+        "stage": "tool",
+        "issue": "Granite invents targets of 100% coverage, under one hour and under 1% errors despite no baseline evidence.",
+        "assessment": "Tool assessment shape passes, but these are not validated targets. Architect correctly leaves its target/threshold fields null. Do not use raw tool KPI strings as accepted client targets."
+      },
+      {
+        "stage": "architect",
+        "assessment": "Conditional feasibility, source references, all safeguards and measurement limitations are present. This is advisory draft integration evidence; it does not validate real systems or establish compliance."
+      }
+    ]
+  },
+  "stage_status": {
+    "environment": "draft, user confirmed",
+    "draft_structured_synthesis_validated": true,
+    "live_deployment_verified": false,
+    "live_tool_execution_verified": false
+  },
+  "next_step": "Configure live credentials privately and verify access/allowance. Reconcile/import the schema-aligned YAML and deploy the existing architect. Use main Orchestrate Chat > New chat > select solution_architect, not builder preview. Retain deployment/version evidence and actual tool input/output/final JSON. Explicitly state that due-date derivation requires confirmed payment terms."
+}

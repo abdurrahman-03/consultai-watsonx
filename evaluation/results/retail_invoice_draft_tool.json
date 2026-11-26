@@ -1,0 +1,81 @@
+{
+  "evidence": {
+    "source": "user-provided execution input and tool output",
+    "recorded_date": "2026-11-25",
+    "scenario": "synthetic overdue-invoice reminder",
+    "environment": "draft preview, per the step being tested",
+    "independently_reexecuted": false,
+    "final_agent_response_included": false,
+    "live_deployment_verified": false
+  },
+  "input": {
+    "industry": "Retail",
+    "objectives": "reducing manual work",
+    "constraints": "",
+    "available_data": "invoice dates, payment status, customer emails",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue."
+  },
+  "output": {
+    "assessment": {
+      "architecture_components": [
+        "Scheduled job (e.g., cron) to run daily",
+        "Database query to select overdue invoices",
+        "Email service API (e.g., SendGrid, SMTP)",
+        "Template engine for email content"
+      ],
+      "assumptions": [
+        "Customer email addresses are accurate and up-to-date",
+        "The business logic for determining overdue invoices is well-defined and static"
+      ],
+      "data_requirements": [
+        "Invoice dates",
+        "Payment status",
+        "Customer email addresses"
+      ],
+      "feasibility": "feasible",
+      "implementation_steps": [
+        "Identify and document the email template and content",
+        "Set up a scheduled job to run daily",
+        "Develop a database query to select overdue invoices",
+        "Integrate with an email service API",
+        "Test the end-to-end workflow with sample data",
+        "Deploy to production and monitor"
+      ],
+      "limitations": [
+        "Limited flexibility to adapt to changing business rules without code changes",
+        "No ability to learn from customer responses or optimize email content based on engagement"
+      ],
+      "missing_information": [
+        "Specific email content and personalization requirements",
+        "Preferred email service provider or existing email infrastructure"
+      ],
+      "rationale": "The problem involves a simple, rule-based workflow that can be automated using deterministic automation. The available data (invoice dates, payment status, customer emails) is sufficient to trigger and personalize the emails without requiring complex modeling or AI. Deterministic automation is the simplest and most cost-effective approach for this use case.",
+      "recommended_approach": "deterministic_automation",
+      "risks": [
+        "Potential for sending emails to incorrect or outdated email addresses",
+        "Risk of missing edge cases or exceptions in the rule-based logic"
+      ],
+      "technical_kpis": [
+        "Automation coverage (percentage of overdue invoices automatically emailed)",
+        "Email delivery success rate",
+        "Time to implement and deploy"
+      ]
+    },
+    "invocation_id": "6485f1ea-2914-45ce-bba6-ffa14187aff9",
+    "latency_ms": 4758,
+    "model_id": "ibm/granite-4-h-small",
+    "source": "watsonx.ai",
+    "status": "success"
+  },
+  "review": {
+    "schema_validation": "passed local input and assessment validation",
+    "appropriate_no_ai_recommendation": true,
+    "fabricated_numeric_kpi_targets_present": false,
+    "follow_up_points": [
+      "Confirm invoice due dates or payment terms; invoice issue dates alone do not establish overdue status.",
+      "Clarify that feasibility is based on supplied assumptions, not inspection of actual client systems.",
+      "Include payment reconciliation, duplicate-reminder prevention and retry behavior in the eventual implementation assessment.",
+      "Time to implement is a delivery metric; delivery success rate and processing failures are more direct operational KPIs."
+    ]
+  }
+}

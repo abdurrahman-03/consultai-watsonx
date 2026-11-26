@@ -1,0 +1,86 @@
+{
+  "recorded_date": "2026-11-26",
+  "timezone": "Asia/Dubai",
+  "scenario": "Synthetic retail overdue-invoice reminders",
+  "authorization": "User authorized one chargeable end-to-end assessment and confirmed allowance in this session.",
+  "provenance": "One actual FastAPI ASGI POST /api/assess invoked IBM Cloud IAM and the existing Orchestrate runs API. Provider run-step arguments/output were retained separately from the architect text. No direct Granite bypass or inference retry. Browser submission was not exercised.",
+  "run_id": "80cce62f-69b9-476d-8fe5-13c44c074e04",
+  "trace_id": "be10966bce930941a28979ff93360aa7",
+  "started_at_utc": "2026-11-26T11:15:22.841269Z",
+  "started_at_dubai": "2026-11-26T15:15:22.841269+04:00",
+  "http_status": 200,
+  "architect_name": "Untitled_Agent_1_8781x2",
+  "architect_id": "a3e59d45-70b9-4ad0-a8fa-a2996ba52334",
+  "native_model": "groq/openai/gpt-oss-120b",
+  "granite_model": "ibm/granite-4-h-small",
+  "tool_invocation_id": "faf4121d-adae-4bc5-b1e7-beabb6abdb89",
+  "orchestrate_run_elapsed_ms": 14652,
+  "elapsed_scope": "From immediately before run creation through polling completion, excluding IAM authentication and agent identity read. Not browser end-to-end or pure model latency.",
+  "reported_tool_latency_ms": 7252,
+  "preflight": {
+    "region": "eu-de",
+    "watsonx_project_id": "[account-specific identifier omitted from publication copy]",
+    "instance_id": "[account-specific identifier omitted from publication copy]",
+    "iam_and_architect_read_with_backend_key": "passed",
+    "native_model_catalog_models_list": "available",
+    "watsonx_project_and_granite_catalog": "passed",
+    "architect_bound_tool": "assess_ai_feasibility",
+    "secure_connection_binding": "consultai_watsonx",
+    "live_version_metadata": 3,
+    "allowance": "Confirmed by user; remaining balance not independently retrieved",
+    "secret_values_retrieved_from_hosted_connection": false
+  },
+  "trace_check": {
+    "authenticated_read_only_retrieval": true,
+    "observation_count": 25,
+    "next_cursor": null,
+    "observed_tool_credential_environment": "draft",
+    "observation_name": "runtime_creds_read",
+    "published_live_runtime_verified": false,
+    "raw_telemetry": "Private ignored .tools/portfolio-smoke/trace.json, mode 0600; not included in portfolio artifacts"
+  },
+  "checks": {
+    "architect_schema": "passed",
+    "original_intake_vs_actual_tool_arguments": "exact match",
+    "supplied_facts_vs_original_intake": "exact match",
+    "unchanged_strict_invoice_source_policy_validator": "passed",
+    "resolved_source_references": 3,
+    "schema_validation_is_factual_verification": false,
+    "full_consolidated_multi_agent_report_accepted": false,
+    "hosted_tool_input_and_assessment_schemas": "passed offline against actual hosted-tool models"
+  },
+  "human_review": {
+    "appropriate_approach": "Deterministic automation is reasonable for this fixed-rule scenario; AI is used to assess the use case, not to send reminders.",
+    "conditional_feasibility": "Due dates/payment terms, communication policy, timezone, infrastructure and data quality need confirmation.",
+    "remaining_issues": [
+      "Architect assumes accurate consented email addresses and no regulatory constraints. These are unverified assumptions, not findings.",
+      "Due dates must follow documented terms; they cannot be inferred from invoice issue dates alone.",
+      "Reminder latency is defined from becoming overdue, although the supplied rule triggers after seven days. Refine the denominator and timing with the client.",
+      "Payment reconciliation only explicitly mentions paid invoices; confirm partial payments, disputes and richer payment states.",
+      "Proposed schedulers, queues, datastores and delivery telemetry are requirements for discussion, not implemented project infrastructure.",
+      "Tool output includes unsupported numeric KPI targets and an assumption of no communication restrictions; these are not verified client facts. Architect target fields remain null."
+    ],
+    "client_ready": false,
+    "quality_score": null
+  },
+  "limitations": [
+    "One scenario is an integration smoke test, not broad quality evaluation.",
+    "Browser host unavailable and native computer-use permission denied; visual, responsive, click-through and download interaction QA not completed.",
+    "The original real call returned schema/intake validation. Subsequent evidence-aware response handling was checked offline against that same unchanged provider run, without another chargeable call.",
+    "Historical live evidence and independently retrieved specialist Preview traces remain separate and unchanged."
+  ],
+  "software_verification": {
+    "backend_tests": 335,
+    "offline_adk_tool_tests": 16,
+    "frontend_production_build": "passed",
+    "contract_sync_checks": 3,
+    "local_http_checks": "frontend, health, runtime, examples, recorded assessment and OpenAPI returned 200; invalid input 422; allowed-origin CORS 200",
+    "browser_visual_and_interaction_qa": "blocked: browser host unavailable; native permission not granted"
+  },
+  "sha256": {
+    "portfolio_api_smoke_01_request.json": "df5d4b458ad0bc129be624676f68a02aac8e516c5a6f0f984c3698ad177116b5",
+    "portfolio_api_smoke_01_response.json": "15fc20f5ee9cf465839d2bc6d111f67bfebb83c61cdeae1a415575925dc9c659",
+    "portfolio_api_smoke_01_tool.json": "7d3cce7d77d2d893440e1a8257687c06e0fdf830e95ccabc41e8d161e31f5e2d",
+    "portfolio_api_smoke_01_advisory.json": "bcf578b82221f85b03fc16be50a938c34e1f0764bf43d0a38b85ddd919c1cb6e"
+  }
+}

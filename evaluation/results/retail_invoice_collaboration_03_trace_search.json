@@ -1,0 +1,18 @@
+{
+  "operation": "read_only_trace_metadata_search",
+  "environment": "consultai-eu-de",
+  "start_time": "2026-11-26T06:31:33.081218Z",
+  "end_time": "2026-11-26T10:31:33.081218Z",
+  "limit": 20,
+  "inference_performed": false,
+  "status": "success",
+  "total_count": 1,
+  "matching_lead_traces": [
+    {
+      "trace_id": "635df82213b4b3b2c7562d21c5575bd4",
+      "timestamp": "2026-11-26T10:27:58.457Z",
+      "session_id": "af5b18f6-4bb0-4409-80c7-65dd8e48a8ef",
+      "agent_name": "lead_consultant"
+    }
+  ]
+}

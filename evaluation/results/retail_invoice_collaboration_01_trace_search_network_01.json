@@ -1,0 +1,155 @@
+{
+  "operation": "read_only_trace_metadata_search",
+  "environment": "consultai-eu-de",
+  "start_time": "2026-11-25T15:52:34.835619Z",
+  "end_time": "2026-11-25T19:52:34.835619Z",
+  "limit": 20,
+  "inference_performed": false,
+  "status": "success",
+  "total_count": 13,
+  "traces": [
+    {
+      "trace_id": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "timestamp": "2026-11-25T19:42:07.962Z",
+      "recognized_agent": "lead_consultant",
+      "session_id": "ee825577-c7f8-48c0-a65f-5039c6076238",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "d2077a74a15c7a700c09aca8a51a58e3",
+      "timestamp": "2026-11-25T18:56:09.161Z",
+      "recognized_agent": null,
+      "session_id": "c6bcbbfc-f35e-4bc2-9c9f-9499d9bf8ed5",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "7cbdb4dc4906518d7633e087d063f3de",
+      "timestamp": "2026-11-25T18:55:35.512Z",
+      "recognized_agent": null,
+      "session_id": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "c0938a895540664b5a47fb9fb7346170",
+      "timestamp": "2026-11-25T18:50:37.948Z",
+      "recognized_agent": null,
+      "session_id": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "de8201a3ded8400da8743550176a94c3",
+      "timestamp": "2026-11-25T18:47:25.118Z",
+      "recognized_agent": null,
+      "session_id": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "a5205e6717c898658a9a22f378446abd",
+      "timestamp": "2026-11-25T18:41:40.646Z",
+      "recognized_agent": null,
+      "session_id": "2250ff57-4113-4ff6-8cdf-d405b2f8c0a0",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "64329ebb107174579694644e07f6d1e4",
+      "timestamp": "2026-11-25T18:41:17.841Z",
+      "recognized_agent": null,
+      "session_id": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "e08be7b80496d09c08ae777606bbd57f",
+      "timestamp": "2026-11-25T18:35:15.222Z",
+      "recognized_agent": "Untitled_Agent_1_8781x2",
+      "session_id": "03500a38-ccc3-4e14-b7e1-3def998c97ce",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "69b7a6e22d44a28990e2fe0fba28a3a5",
+      "timestamp": "2026-11-25T18:29:05.758Z",
+      "recognized_agent": null,
+      "session_id": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "0c26cbbe424d5f77ee4b07f12a3365fc",
+      "timestamp": "2026-11-25T18:20:07.455Z",
+      "recognized_agent": "Untitled_Agent_1_8781x2",
+      "session_id": "4cd3ed71-4c2f-4867-a68c-a560570b6188",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "ccadd3d5d0afc44ce1448176ebc5dc30",
+      "timestamp": "2026-11-25T18:13:02.651Z",
+      "recognized_agent": "Untitled_Agent_1_8781x2",
+      "session_id": "706a4ed5-3ee3-4e65-93d9-b52038899dbb",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "e18773a44abbcafba6f8eae5b46af781",
+      "timestamp": "2026-11-25T18:05:13.304Z",
+      "recognized_agent": "Untitled_Agent_1_8781x2",
+      "session_id": "d6ecf319-db82-416e-b798-277b6fe8453f",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "trace_id": "2b1840a5a7f42a82f7ebcdcd74c27596",
+      "timestamp": "2026-11-25T17:43:24.767Z",
+      "recognized_agent": "Untitled_Agent_1_8781x2",
+      "session_id": "e8061c75-4dad-4027-bc16-dd3a502accef",
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    }
+  ]
+}

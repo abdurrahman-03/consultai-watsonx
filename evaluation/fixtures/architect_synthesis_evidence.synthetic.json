@@ -1,0 +1,33 @@
+{
+  "evidence": {
+    "source": "Synthetic offline fixture; no IBM execution took place",
+    "scenario": "invoice reminders"
+  },
+  "input": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "objectives": "Reduce manual reminder work",
+    "available_data": "Invoice dates, payment status, customer email addresses",
+    "constraints": ""
+  },
+  "output": {
+    "status": "success",
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "11111111-1111-4111-8111-111111111111",
+    "latency_ms": 0,
+    "assessment": {
+      "recommended_approach": "deterministic_automation",
+      "feasibility": "feasible",
+      "rationale": "A fixed reminder rule can use deterministic automation.",
+      "data_requirements": ["Invoice dates", "Payment status", "Customer email addresses"],
+      "architecture_components": ["Existing scheduler", "Billing query", "Email integration"],
+      "technical_kpis": ["Send acceptance rate"],
+      "implementation_steps": ["Confirm rules and data before implementation"],
+      "risks": ["Incorrect invoice eligibility"],
+      "assumptions": ["Payment status is current"],
+      "missing_information": ["Existing email infrastructure"],
+      "limitations": ["Actual client systems have not been inspected"]
+    }
+  }
+}

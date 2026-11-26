@@ -1,0 +1,1457 @@
+{
+  "operation": "read_only_trace_observations",
+  "trace_id": "a653ba2c2c5b66d641ecf943d1fd533b",
+  "environment": "consultai-eu-de",
+  "inference_performed": false,
+  "status": "success",
+  "observations_count": 83,
+  "total_count": null,
+  "total_pages": null,
+  "raw_trace_private_path": "[private local path omitted from publication copy]",
+  "observations": [
+    {
+      "id": "37551a499014117f",
+      "name": "POST /orchestrate/runs",
+      "type": "SPAN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "streaming",
+        "thread_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "a4af1ac23e3fda8e",
+      "name": "LangGraph",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "d568baf2fe3fee20",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "0046e07959e304db",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "83e4e68d626a5da4",
+      "name": "HTTP POST /api/segment/batch-events",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "b06882afff90ef7c",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "4503d8f0fdfc7919",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "51a23f5e6fc299c0",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "fc8916525f429012",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "b96b6674108d9e4c",
+      "name": "tools",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "90e0b5f5ac3ff73f",
+      "name": "chat_with_collaborator_business_analyst",
+      "type": "SPAN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "str",
+      "output_type": "dict",
+      "output_keys": [
+        "content",
+        "name",
+        "role",
+        "tool_call_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope",
+        "tool.id",
+        "tool.name",
+        "tool.subtype",
+        "tool.type"
+      ]
+    },
+    {
+      "id": "23f405d5b58b40ba",
+      "name": "collaborator",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "business_analyst",
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "message",
+        "thread_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "b4a8b71a091062b3",
+      "name": "LangGraph[collaborator:a4e478ee-39b4-bb33-8ee7-f703d4381efb]",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "business_analyst",
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "business_analysis",
+        "business_value",
+        "limitations",
+        "missing_information",
+        "organizational_readiness",
+        "schema_version"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "ac6de54d9f0f58ac",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "business_analysis",
+        "business_value",
+        "limitations",
+        "missing_information",
+        "organizational_readiness",
+        "schema_version"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "9e67830aa2b2cf7f",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "42507554ec0c1ebf",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "22129808f3f5d42a",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "f6cdb64ebab0077f",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "6309338676c561f8",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "4d90d04ab344ff6f",
+      "name": "answer",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "business_analysis",
+        "business_value",
+        "limitations",
+        "missing_information",
+        "organizational_readiness",
+        "schema_version"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "3d389cdd6fd90fd0",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "eafc7f3ea2a0a80e",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "49e569745c2174d2",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "c6779ca11d16e621",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "64e8577f7d57a409",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "181391ba61c4b2d7",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "e03dbdf69baea192",
+      "name": "tools",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "77bdeaf761b85b0d",
+      "name": "chat_with_collaborator_solution_architect",
+      "type": "SPAN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "str",
+      "output_type": "dict",
+      "output_keys": [
+        "content",
+        "name",
+        "role",
+        "tool_call_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope",
+        "tool.id",
+        "tool.name",
+        "tool.subtype",
+        "tool.type"
+      ]
+    },
+    {
+      "id": "30aa34fb200728ce",
+      "name": "collaborator",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "Untitled_Agent_1_8781x2",
+        "lead_consultant",
+        "solution_architect"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "message",
+        "thread_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "0dc81041b7ae3c74",
+      "name": "LangGraph[collaborator:55c5c836-2247-a09a-fc47-c6256bbf823e]",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "Untitled_Agent_1_8781x2",
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "granite_findings",
+        "kpis",
+        "limitations",
+        "missing_information",
+        "operational_safeguards",
+        "proposed_requirements",
+        "recommendation",
+        "schema_version",
+        "supplied_facts"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "f72b27bcea5493d1",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "1b0785d5a4c139ca",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "7c6d07e06a0275a9",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "2b71f3fa313d6551",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "7ca35acdae8d7dc6",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "a85312ea6b23dfe5",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "5fd7c946c8694787",
+      "name": "HTTP GET /api/v1/orchestrate/connections/applications",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "797400d1af48fea2",
+      "name": "tools",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assessment",
+        "invocation_id",
+        "latency_ms",
+        "model_id",
+        "source",
+        "status"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "1261393cbd93715c",
+      "name": "assess_ai_feasibility",
+      "type": "SPAN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "str",
+      "output_type": "dict",
+      "output_keys": [
+        "content",
+        "name",
+        "role",
+        "tool_call_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope",
+        "tool.connection_id",
+        "tool.id",
+        "tool.name",
+        "tool.subtype",
+        "tool.type"
+      ]
+    },
+    {
+      "id": "226f2209c23f1397",
+      "name": "POST /api/v1/runtime/tools/:toolId/run",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "429927d208f7743a",
+      "name": "runtime_creds_read",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "7f361def59643d50",
+      "name": "runtime.invoke_tool",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "0d0ee23e7ff2e9f2",
+      "name": "HTTP POST",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "089375217af3e805",
+      "name": "POST /execute",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "efe1678d944543cf",
+      "name": "assess_ai_feasibility",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "e106a39495c42982",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "granite_findings",
+        "kpis",
+        "limitations",
+        "missing_information",
+        "operational_safeguards",
+        "proposed_requirements",
+        "recommendation",
+        "schema_version",
+        "supplied_facts"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "4ed7c6efb9cfbcd3",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "44e4656ca115763d",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "e006f1b44b921452",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "21f7a914c3db4d53",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "e81bb918daa42c57",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "b7f54d6c393bcb4d",
+      "name": "answer",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "granite_findings",
+        "kpis",
+        "limitations",
+        "missing_information",
+        "operational_safeguards",
+        "proposed_requirements",
+        "recommendation",
+        "schema_version",
+        "supplied_facts"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "ecb8f36f0d2ea1ad",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "b6da60efc7238483",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "1c318c96d3c3305f",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "83fca2001db319e3",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "df9a0a83cdbd861f",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "4dc892e29a8e6135",
+      "name": "HTTP POST /api/segment/batch-events",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "d9cbaecbe88c91c5",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "5f413775362d0078",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "28bc664194b1d704",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "73ba2266988231d0",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "216a1a428de75e5e",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "1dc9ed620f099f3e",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "60fe3e8692588159",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "cecb748317fac00f",
+      "name": "tools",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "str",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "18496f5ab61be6bc",
+      "name": "chat_with_collaborator_risk_analyst",
+      "type": "SPAN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "str",
+      "output_type": "dict",
+      "output_keys": [
+        "content",
+        "name",
+        "role",
+        "tool_call_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope",
+        "tool.id",
+        "tool.name",
+        "tool.subtype",
+        "tool.type"
+      ]
+    },
+    {
+      "id": "f779a85d080ba79f",
+      "name": "collaborator",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant",
+        "risk_analyst"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "message",
+        "thread_id"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "7202248456858bf0",
+      "name": "LangGraph[collaborator:d724ad7c-163f-4379-c139-86c45bec0893]",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant",
+        "risk_analyst"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "limitations",
+        "missing_information",
+        "risk_assessment",
+        "risk_manageability",
+        "schema_version"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "9e55a78142b7f89a",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "limitations",
+        "missing_information",
+        "risk_assessment",
+        "risk_manageability",
+        "schema_version"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "009f933b38bcbfa9",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "83da17192224b621",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "a36c3d6573570859",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "d6dea40defd70694",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "a416466771bd9705",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "88256eed137e2f5f",
+      "name": "answer",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "limitations",
+        "missing_information",
+        "risk_assessment",
+        "risk_manageability",
+        "schema_version"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "4774ee605b7235ac",
+      "name": "agent",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "business_analysis",
+        "executive_summary",
+        "implementation_roadmap",
+        "limitations",
+        "missing_information",
+        "readiness_input",
+        "recommendations",
+        "risk_assessment",
+        "schema_version",
+        "technical_assessment"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "20366ff8ffe0e251",
+      "name": "HTTP GET /ml/v1/foundation_model_specs",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "361c44672b790a3d",
+      "name": "WatsonxChatModel.chat",
+      "type": "GENERATION",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "list",
+      "output_type": "dict",
+      "output_keys": [
+        "additional_kwargs",
+        "content",
+        "role"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "36e6c289c0305d27",
+      "name": "POST /v1/chat/completions",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "4862a80719290f42",
+      "name": "gen_ai.provider_call",
+      "type": "GENERATION",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "a02afcb0fdc81167",
+      "name": "HTTP POST /v1/data",
+      "type": "SPAN",
+      "recognized_agents": [],
+      "input_type": "NoneType",
+      "output_type": "NoneType",
+      "output_keys": null,
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    },
+    {
+      "id": "05fa396312d500f7",
+      "name": "answer",
+      "type": "CHAIN",
+      "recognized_agents": [
+        "lead_consultant"
+      ],
+      "input_type": "dict",
+      "output_type": "dict",
+      "output_keys": [
+        "assumptions",
+        "business_analysis",
+        "executive_summary",
+        "implementation_roadmap",
+        "limitations",
+        "missing_information",
+        "readiness_input",
+        "recommendations",
+        "risk_assessment",
+        "schema_version",
+        "technical_assessment"
+      ],
+      "metadata_keys": [
+        "attributes",
+        "resourceAttributes",
+        "scope"
+      ]
+    }
+  ]
+}

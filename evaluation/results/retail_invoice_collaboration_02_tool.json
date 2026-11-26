@@ -1,0 +1,69 @@
+{
+  "evidence": {
+    "provenance": "Extracted actual arguments/output from an authenticated existing runtime trace; no inference replay. Trace arguments were serialized as a Python literal and parsed as data only.",
+    "trace_id": "2f281f460f84a801a1b07638f79464fe",
+    "observation_id": "6c394f45b6540596",
+    "environment": "draft"
+  },
+  "input": {
+    "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date.",
+    "industry": "Retail",
+    "objectives": "Reduce manual reminder work."
+  },
+  "output": {
+    "assessment": {
+      "architecture_components": [
+        "Scheduled job (e.g., cron) to query overdue invoices",
+        "Database query to fetch relevant invoice and customer data",
+        "Email sending service (e.g., SMTP, SendGrid)",
+        "Logging and monitoring"
+      ],
+      "assumptions": [
+        "Payment terms are consistent across invoices",
+        "Customer email addresses are valid and up-to-date"
+      ],
+      "data_requirements": [
+        "Invoice issue date",
+        "Payment due date",
+        "Payment status",
+        "Customer email address"
+      ],
+      "feasibility": "feasible",
+      "implementation_steps": [
+        "Define due date calculation logic based on payment terms",
+        "Create database query to identify overdue invoices",
+        "Develop script to send reminder emails",
+        "Set up scheduled job to run the script",
+        "Implement logging and basic monitoring"
+      ],
+      "limitations": [
+        "Does not handle complex payment arrangements or disputes",
+        "Requires periodic review to ensure email content remains appropriate"
+      ],
+      "missing_information": [
+        "Specific payment terms for different customer segments",
+        "Preferred email template for reminders",
+        "Existing email infrastructure capabilities"
+      ],
+      "rationale": "The problem is well-defined with clear triggers (invoice overdue) and actions (send reminder). Existing data (invoice dates, payment status, email addresses) is sufficient to automate the reminder process without human intervention, while still allowing manual review if needed. No complex patterns or predictions are required.",
+      "recommended_approach": "deterministic_automation",
+      "risks": [
+        "Incorrect due date calculation leading to premature or delayed reminders",
+        "Email deliverability issues",
+        "System failure causing missed reminders"
+      ],
+      "technical_kpis": [
+        "Automation coverage (% of overdue invoices automatically reminded)",
+        "Average time from overdue to reminder sent",
+        "System uptime of automation process"
+      ]
+    },
+    "invocation_id": "b828db96-b8b3-46b6-a69f-85f000022d14",
+    "latency_ms": 4915,
+    "model_id": "ibm/granite-4-h-small",
+    "source": "watsonx.ai",
+    "status": "success"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "assessment_request.v1",
+  "industry": "Retail",
+  "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+  "desired_outcome": "Reduce manual reminder work.",
+  "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+  "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date."
+}

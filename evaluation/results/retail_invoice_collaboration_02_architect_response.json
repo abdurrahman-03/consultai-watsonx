@@ -1,0 +1,132 @@
+{
+  "schema_version": "architect_synthesis.v2",
+  "supplied_facts": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "objectives": "Reduce manual reminder work.",
+    "available_data": "Invoice dates, payment status and customer email addresses; actual due-date fields and payment-term rules have not been confirmed.",
+    "constraints": "Retain human oversight. An invoice becomes overdue after its due date; send one reminder seven days later. Invoice issue date alone cannot establish due date.",
+    "verification": "user_supplied_unverified"
+  },
+  "granite_findings": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "b828db96-b8b3-46b6-a69f-85f000022d14",
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "feasible",
+    "references": [
+      {
+        "field": "recommended_approach",
+        "index": null
+      },
+      {
+        "field": "feasibility",
+        "index": null
+      },
+      {
+        "field": "rationale",
+        "index": null
+      }
+    ]
+  },
+  "recommendation": {
+    "approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "The task is a straightforward rule‑based trigger (invoice overdue) with a single action (send reminder). Existing data elements are largely sufficient, but the due‑date calculation and payment‑term rules must be clarified before reliable automation can be deployed. Human oversight can be retained by requiring review or approval of generated reminders.",
+    "conditions": [
+      "Confirm availability and format of invoice due‑date fields or define a reliable due‑date calculation based on payment terms",
+      "Validate that customer email addresses are accurate and that an email delivery service is available",
+      "Establish a process for human review of reminder content before sending, or a approval step in the workflow"
+    ],
+    "tool_disagreements": [
+      "Granite marked the solution as fully feasible, but the missing due‑date and payment‑term information introduces conditional feasibility; automation cannot be fully reliable without that data"
+    ],
+    "delivery_estimate": null,
+    "pilot_size": null,
+    "execution_schedule": null
+  },
+  "proposed_requirements": [
+    {
+      "description": "Access to a reliable invoice due‑date field or a deterministic rule to calculate due dates from payment terms",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Email sending capability (SMTP server, SendGrid, or similar) integrated with the existing system",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Logging and monitoring infrastructure to track reminder sends and failures",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Human oversight mechanism (e.g., approval queue or audit log) for sent reminders",
+      "verification": "proposed_unverified"
+    }
+  ],
+  "assumptions": [
+    "Payment terms are consistent enough to allow a single due‑date calculation method",
+    "Customer email addresses are valid and up‑to‑date",
+    "Existing billing system can be queried for invoice status and dates"
+  ],
+  "missing_information": [
+    "Exact definition and source of the invoice due‑date field",
+    "Payment‑term rules for different customers or product types",
+    "Timezone in which due dates and reminder timing should be evaluated",
+    "Preferred email template and content approval workflow",
+    "Communication policy regarding frequency and content of reminders"
+  ],
+  "operational_safeguards": [
+    {
+      "kind": "payment_reconciliation",
+      "proposal": "Before sending a reminder, verify the current payment status and ensure no dispute or partial payment exists for the invoice",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "duplicate_prevention",
+      "proposal": "Record each reminder sent per invoice and enforce a rule that only one reminder is sent for the defined seven‑day trigger",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "bounded_retries",
+      "proposal": "If email delivery fails, attempt a limited number of retries with back‑off, without sending additional reminders beyond the original trigger",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "failure_handling",
+      "proposal": "Log any send failures, generate alerts for operational staff, and provide a dashboard to review missed or failed reminders",
+      "verification": "proposed_unverified"
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Automation coverage",
+      "definition": "Percentage of overdue invoices for which a reminder was automatically sent according to the defined rule",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Reminder latency",
+      "definition": "Average elapsed time between an invoice becoming overdue and the reminder email being sent",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Email delivery success rate",
+      "definition": "Proportion of reminder emails that result in a successful delivery event (e.g., accepted by email provider)",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Human oversight compliance",
+      "definition": "Rate at which reminders pass the required human review or approval step before sending",
+      "target": null,
+      "alert_threshold": null
+    }
+  ],
+  "limitations": [
+    "Automation relies on accurate due‑date calculation; incorrect rules may cause premature or delayed reminders",
+    "Complex payment arrangements, disputes, or partial payments are not handled without additional logic",
+    "Email deliverability cannot be guaranteed; bounce handling and reputation management are needed",
+    "The solution assumes existing infrastructure can support scheduled jobs and email sending"
+  ]
+}

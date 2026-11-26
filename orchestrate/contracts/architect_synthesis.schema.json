@@ -1,0 +1,422 @@
+{
+  "$defs": {
+    "GraniteReferencedFindings": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "const": "watsonx.ai",
+          "title": "Source",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^ibm/granite-[a-zA-Z0-9._/-]+$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "invocation_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Invocation Id",
+          "type": "string"
+        },
+        "recommended_approach": {
+          "enum": [
+            "deterministic_automation",
+            "traditional_ml",
+            "generative_ai",
+            "rag",
+            "agentic_ai",
+            "hybrid",
+            "insufficient_information"
+          ],
+          "title": "Recommended Approach",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "feasible",
+            "conditionally_feasible",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/ToolReference"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "model_id",
+        "invocation_id",
+        "recommended_approach",
+        "feasibility",
+        "references"
+      ],
+      "title": "GraniteReferencedFindings",
+      "type": "object"
+    },
+    "Kpi": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "definition": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Definition",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "null"
+        },
+        "alert_threshold": {
+          "title": "Alert Threshold",
+          "type": "null"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "target",
+        "alert_threshold"
+      ],
+      "title": "Kpi",
+      "type": "object"
+    },
+    "ProposedRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "verification": {
+          "const": "proposed_unverified",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "verification"
+      ],
+      "title": "ProposedRequirement",
+      "type": "object"
+    },
+    "Recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "approach": {
+          "enum": [
+            "deterministic_automation",
+            "traditional_ml",
+            "generative_ai",
+            "rag",
+            "agentic_ai",
+            "hybrid",
+            "insufficient_information"
+          ],
+          "title": "Approach",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "conditionally_feasible",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "tool_disagreements": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Tool Disagreements",
+          "type": "array"
+        },
+        "delivery_estimate": {
+          "title": "Delivery Estimate",
+          "type": "null"
+        },
+        "pilot_size": {
+          "title": "Pilot Size",
+          "type": "null"
+        },
+        "execution_schedule": {
+          "title": "Execution Schedule",
+          "type": "null"
+        }
+      },
+      "required": [
+        "approach",
+        "feasibility",
+        "rationale",
+        "conditions",
+        "tool_disagreements",
+        "delivery_estimate",
+        "pilot_size",
+        "execution_schedule"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "Safeguard": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "payment_reconciliation",
+            "duplicate_prevention",
+            "bounded_retries",
+            "failure_handling"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Proposal",
+          "type": "string"
+        },
+        "verification": {
+          "const": "proposed_unverified",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "proposal",
+        "verification"
+      ],
+      "title": "Safeguard",
+      "type": "object"
+    },
+    "SuppliedFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "industry": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Industry",
+          "type": "string"
+        },
+        "business_problem": {
+          "maxLength": 6000,
+          "minLength": 10,
+          "pattern": "\\S",
+          "title": "Business Problem",
+          "type": "string"
+        },
+        "objectives": {
+          "maxLength": 3000,
+          "minLength": 3,
+          "pattern": "\\S",
+          "title": "Objectives",
+          "type": "string"
+        },
+        "available_data": {
+          "maxLength": 5000,
+          "title": "Available Data",
+          "type": "string"
+        },
+        "constraints": {
+          "maxLength": 3000,
+          "title": "Constraints",
+          "type": "string"
+        },
+        "verification": {
+          "const": "user_supplied_unverified",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "industry",
+        "business_problem",
+        "objectives",
+        "available_data",
+        "constraints",
+        "verification"
+      ],
+      "title": "SuppliedFacts",
+      "type": "object"
+    },
+    "ToolReference": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "rationale",
+            "data_requirements",
+            "architecture_components",
+            "technical_kpis",
+            "implementation_steps",
+            "risks",
+            "assumptions",
+            "missing_information",
+            "limitations",
+            "recommended_approach",
+            "feasibility"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Index"
+        }
+      },
+      "required": [
+        "field",
+        "index"
+      ],
+      "title": "ToolReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "architect_synthesis.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "supplied_facts": {
+      "$ref": "#/$defs/SuppliedFacts"
+    },
+    "granite_findings": {
+      "$ref": "#/$defs/GraniteReferencedFindings"
+    },
+    "recommendation": {
+      "$ref": "#/$defs/Recommendation"
+    },
+    "proposed_requirements": {
+      "items": {
+        "$ref": "#/$defs/ProposedRequirement"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Proposed Requirements",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 1200,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "maxLength": 1200,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "operational_safeguards": {
+      "items": {
+        "$ref": "#/$defs/Safeguard"
+      },
+      "maxItems": 4,
+      "title": "Operational Safeguards",
+      "type": "array"
+    },
+    "kpis": {
+      "items": {
+        "$ref": "#/$defs/Kpi"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Kpis",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 1200,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "supplied_facts",
+    "granite_findings",
+    "recommendation",
+    "proposed_requirements",
+    "assumptions",
+    "missing_information",
+    "operational_safeguards",
+    "kpis",
+    "limitations"
+  ],
+  "title": "ArchitectSynthesisV2",
+  "type": "object"
+}

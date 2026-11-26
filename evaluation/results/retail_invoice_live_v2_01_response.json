@@ -1,0 +1,74 @@
+{
+  "schema_version": "architect_synthesis.v2",
+  "supplied_facts": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "objectives": "Reduce manual work involved in sending invoice reminders.",
+    "available_data": "Invoice dates, payment status and customer email addresses. The availability of explicit due dates or payment terms has not been verified.",
+    "constraints": "",
+    "verification": "user_supplied_unverified"
+  },
+  "granite_findings": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "aefc44f3-6e9f-4f9b-82c6-8ff45c59bd15",
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "feasible",
+    "references": [
+      {"field": "recommended_approach", "index": null},
+      {"field": "feasibility", "index": null},
+      {"field": "missing_information", "index": 0}
+    ]
+  },
+  "recommendation": {
+    "approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "Granite flags the solution as feasible using deterministic automation, but the client has not confirmed availability of due dates or payment terms and has not identified the email service to reuse. Without verified due date logic and a confirmed email delivery mechanism, automation remains conditionally feasible.",
+    "conditions": [
+      "Explicit confirmation that due dates or payment terms are available or can be derived reliably.",
+      "Identification and verification of an email sending service or API that can be integrated.",
+      "Confirmation of the business timezone for scheduling the 7‑day reminder trigger."
+    ],
+    "tool_disagreements": [
+      "Granite marked overall feasibility as \"feasible\" while the business rule explicitly requires due date confirmation; we downgrade to conditionally feasible pending that missing information.",
+      "Granite assumed due dates could be derived from invoice dates, but the user prohibits that assumption without verified terms; we note this discrepancy."
+    ],
+    "delivery_estimate": null,
+    "pilot_size": null,
+    "execution_schedule": null
+  },
+  "proposed_requirements": [
+    {"description": "Access to a reliable source of invoice due dates or payment terms, either stored directly or derivable with documented business rules.", "verification": "proposed_unverified"},
+    {"description": "Integration details for the existing email sending capability (SMTP server, API endpoint, authentication, rate limits).", "verification": "proposed_unverified"},
+    {"description": "Definition of the business timezone to correctly calculate the 7‑day post‑overdue trigger.", "verification": "proposed_unverified"}
+  ],
+  "assumptions": [
+    "Invoice records contain a unique identifier to correlate with payment status and customer email.",
+    "Payment status is binary (paid/unpaid) and accurately reflects settlement.",
+    "The email content can be templated without requiring dynamic personalization beyond basic fields."
+  ],
+  "missing_information": [
+    "Explicit confirmation of due dates or payment terms availability.",
+    "Specific email sending service or API to be used.",
+    "Business timezone for scheduling reminders.",
+    "Communication‑policy and compliance requirements for automated customer emails."
+  ],
+  "operational_safeguards": [
+    {"kind": "payment_reconciliation", "proposal": "Before sending a reminder, verify the current payment status and check for any dispute or partial‑payment flag to avoid false positives.", "verification": "proposed_unverified"},
+    {"kind": "duplicate_prevention", "proposal": "Maintain a log of sent reminders keyed by invoice ID and rule trigger date to ensure only one reminder is sent per overdue invoice.", "verification": "proposed_unverified"},
+    {"kind": "bounded_retries", "proposal": "If email delivery fails, retry a limited number of times with exponential back‑off, ensuring no duplicate reminders are sent; exact retry count and timing to be defined by policy.", "verification": "proposed_unverified"},
+    {"kind": "failure_handling", "proposal": "Record any email send failures, generate alerts for manual review, and optionally route failed cases to a support queue for follow‑up.", "verification": "proposed_unverified"}
+  ],
+  "kpis": [
+    {"name": "Automation Coverage", "definition": "Percentage of overdue invoices that receive an automated reminder instead of manual email.", "target": null, "alert_threshold": null},
+    {"name": "Reminder Dispatch Latency", "definition": "Time elapsed between the 7‑day post‑overdue trigger and the actual sending of the reminder email.", "target": null, "alert_threshold": null},
+    {"name": "Email Send Error Rate", "definition": "Proportion of reminder emails that fail to be accepted by the email service (rejections, bounces, or API errors).", "target": null, "alert_threshold": null},
+    {"name": "Duplicate Reminder Rate", "definition": "Occurrences where more than one reminder is sent for the same invoice within the same overdue period.", "target": null, "alert_threshold": null}
+  ],
+  "limitations": [
+    "Granite assessment assumes due dates can be derived; actual business rules may prohibit this.",
+    "No information on data quality, volume, or latency of source systems; large volumes could affect scheduling feasibility.",
+    "The approach does not address partial payments, disputes, or multi‑currency invoicing.",
+    "Email deliverability measurement is limited to provider acceptance events; inbox placement cannot be verified without additional telemetry."
+  ]
+}

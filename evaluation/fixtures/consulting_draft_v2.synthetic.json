@@ -1,0 +1,41 @@
+{
+  "schema_version": "consulting_draft.v2",
+  "contribution_references": {
+    "business": "business_analyst:business_analysis.v1",
+    "architect": "Untitled_Agent_1_8781x2:architect_synthesis.v2",
+    "risk": "risk_analyst:risk_analysis.v1"
+  },
+  "executive_summary": "Synthetic offline assembly example only. Prefer deterministic automation if required data, rules, controls and ownership are confirmed; human review remains necessary.",
+  "technical_assessment": {
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "Confirm the business rule and relevant existing platform capabilities before implementation.",
+    "conditions": ["Resolve due-date, payment-term, timezone and operational-control questions."],
+    "alternative_approaches": ["no_change"],
+    "data_requirements": ["Reliable due dates or confirmed payment terms and calculation rules."],
+    "recommended_technologies": [],
+    "architecture_components": [],
+    "technical_kpis": [],
+    "implementation_complexity": "unknown",
+    "architect_disagreements": []
+  },
+  "readiness_inputs": {
+    "data_readiness": {
+      "score": null,
+      "justification": "Synthetic example has no inspected data evidence.",
+      "evidence": [],
+      "missing_information": ["Obtain representative data and confirm usage rights and quality."]
+    },
+    "technical_feasibility": {
+      "score": null,
+      "justification": "Synthetic example has no tested integration evidence.",
+      "evidence": [],
+      "missing_information": ["Confirm representative end-to-end behavior and failure handling."]
+    }
+  },
+  "implementation_roadmap": [],
+  "recommendations": ["Resolve the outstanding evidence gaps before agreeing a pilot scope."],
+  "assumptions": [],
+  "missing_information": [],
+  "limitations": ["Entirely synthetic v2 lead draft, not a collected model response or IBM execution."]
+}

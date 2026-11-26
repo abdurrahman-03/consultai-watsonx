@@ -1,0 +1,165 @@
+{
+  "reviewed_date": "2026-11-26",
+  "timezone": "Asia/Dubai",
+  "provenance": "User requested collection of the latest completed lead Preview run. Codex independently searched and retrieved its existing authenticated ADK runtime trace read-only. No user payload pasting, inference, replay, import or deployment. Raw provider telemetry remains private; selected final contract outputs and provenance metadata retained unchanged in meaning.",
+  "files": {
+    "architect_response": "evaluation/results/retail_invoice_collaboration_02_architect_response.json",
+    "automated_checks": "evaluation/results/retail_invoice_collaboration_02_automated_checks.json",
+    "business_response": "evaluation/results/retail_invoice_collaboration_02_business_response.json",
+    "request": "evaluation/results/retail_invoice_collaboration_02_request.json",
+    "response": "evaluation/results/retail_invoice_collaboration_02_response.json",
+    "risk_response": "evaluation/results/retail_invoice_collaboration_02_risk_response.json",
+    "tool": "evaluation/results/retail_invoice_collaboration_02_tool.json",
+    "trace_extract": "evaluation/results/retail_invoice_collaboration_02_trace_extract.json",
+    "trace_observations": "evaluation/results/retail_invoice_collaboration_02_trace_observations.json",
+    "trace_search": "evaluation/results/retail_invoice_collaboration_02_trace_search.json"
+  },
+  "sha256": {
+    "architect_response": "362c0ac914145fdce6eb1358f6dbef0047d438f0375e264155bde5855ac49e76",
+    "automated_checks": "a0cfbb4b8d1f624b6aa3af8269f485285bccc4caefb3d47d3ad7fb589cd4600e",
+    "business_response": "7ca30cbe13ba9e15d1a10bf58671a6d16e6be526500f70bfc02756cc88db6c82",
+    "request": "2610f904be37023b8691a6c7eef1f8cf846d6a54f1fde97e15e443168ad012b3",
+    "response": "a5c33b40594d2ed83d5945e3bf5d9863955058afea2ad4c22368c3eaf894f6fe",
+    "risk_response": "b0f705601a74ab56680fff157fe46845136f8130e5f632b487dc92084e315bf6",
+    "tool": "f3ca690e8b2057fe615adaad7c399bbf42550625840f3044a0458f03db476bbe",
+    "trace_extract": "3aeca8bcc2ee90a2b422ef252bb43ff7da80cfac39ec500710f5f803ed2aa053",
+    "trace_observations": "105e0fcfbac5303b911d14403628b732435340bdcc0656877057f497853bb231",
+    "trace_search": "16a234b1b449af5bc5d364285872d2bfa1f08d542a17a859c74d1a84e724be4b"
+  },
+  "execution": {
+    "trace_id": "2f281f460f84a801a1b07638f79464fe",
+    "session_id": "57982569-b4a0-44b2-9bad-0ad0a6bdda0f",
+    "start_time_utc": "2026-11-25T20:09:23.821Z",
+    "start_time_asia_dubai": "2026-11-26T00:09:23.821000+04:00",
+    "environment": "draft",
+    "environment_basis": "User confirmed Preview; selected runtime environment attributes report draft.",
+    "observations": 83,
+    "pagination_complete": true,
+    "child_identities": [
+      {
+        "current_agent": "business_analyst",
+        "current_agent_id": "2122cc43-43ba-4606-b3f3-8060b677a5fa",
+        "agent_display_name": "business_analyst"
+      },
+      {
+        "current_agent": "Untitled_Agent_1_8781x2",
+        "current_agent_id": "a3e59d45-70b9-4ad0-a8fa-a2996ba52334",
+        "agent_display_name": "solution_architect"
+      },
+      {
+        "current_agent": "risk_analyst",
+        "current_agent_id": "6abb6766-57f0-46cc-b731-b210a561fbf9",
+        "agent_display_name": "risk_analyst"
+      }
+    ],
+    "tool_invocation_id": "b828db96-b8b3-46b6-a69f-85f000022d14",
+    "tool_model_id": "ibm/granite-4-h-small",
+    "reported_tool_latency_ms": 4915,
+    "inference_performed_by_collector": false,
+    "deployment_version_verified": false
+  },
+  "automated_checks": {
+    "hosted_tool_input_and_assessment_schemas": "passed offline without changed values",
+    "actual_request_tool_mapping_match": true,
+    "business_child_schema": "passed",
+    "architect_child_invoice_policy": "passed",
+    "risk_child_schema": "rejected",
+    "risk_child_schema_errors": [
+      {
+        "location": [
+          "risk_manageability"
+        ],
+        "type": "value_error",
+        "message": "Value error, Resolve material information gaps before assigning a score"
+      }
+    ],
+    "lead_draft_schema": "rejected",
+    "lead_schema_errors": [
+      {
+        "location": [
+          "readiness_input",
+          "dimensions",
+          "risk_manageability"
+        ],
+        "type": "value_error",
+        "message": "Value error, Resolve material information gaps before assigning a score"
+      }
+    ],
+    "full_collaboration_acceptance": "rejected",
+    "full_collaboration_rejection_code": "invalid_collaboration_schema",
+    "retained_sections_match": {
+      "business_analysis": true,
+      "risk_assessment": true,
+      "architect_synthesis": true
+    },
+    "specialist_readiness_differences": {
+      "business_value": [
+        "/justification"
+      ],
+      "organizational_readiness": [
+        "/justification",
+        "/missing_information/1",
+        "/missing_information/2"
+      ],
+      "risk_manageability": [
+        "/justification"
+      ]
+    },
+    "risk_score_in_collected_child": 25,
+    "unresolved_risk_information_questions": 6,
+    "accepted_readiness_result": null,
+    "prompt_clarification_markers_in_system_inputs": {
+      "lead_clarification_marker_present": true,
+      "risk_clarification_marker_present": true
+    }
+  },
+  "human_review": {
+    "positive_findings": [
+      "All three native specialist workflows and the successful Granite tool are evidenced in this new draft trace.",
+      "The previous extra business_analysis metadata fields are absent; the complete business, risk and architect sections now match their actual child records.",
+      "Architect qualifies technical feasibility and its invoice-policy validation passes. Structured KPI targets and duration choices remain null."
+    ],
+    "blocking_findings": [
+      {
+        "stage": "risk_analyst",
+        "issue": "Risk manageability assigns score 25 while listing six unresolved material information gaps. The rubric contract requires null until such gaps are resolved; the original score is retained, not corrected."
+      },
+      {
+        "stage": "lead_consultant",
+        "issue": "Lead emits a normal consulting draft with the invalid risk contribution instead of the failure alternative, and changes three retained readiness objects. Business and risk justifications and organizational missing-information items differ from the actual child records."
+      }
+    ],
+    "provenance_findings": [
+      {
+        "location": "risk_assessment/evidence/2",
+        "reference": "business_analysis/business_analysis/requirements",
+        "issue": "Generated specialist proposal labelled as user_statement rather than model_output."
+      },
+      {
+        "location": "risk_manageability/evidence/0",
+        "reference": "business_analysis/business_analysis/requirements",
+        "issue": "Generated specialist proposal labelled as user_statement rather than model_output."
+      }
+    ],
+    "quality_follow_ups": [
+      "Risk statements still derive supposed user requirements from generated business-analysis proposals.",
+      "Privacy-consent and jurisdiction-specific legal applicability are unverified; references to example laws do not establish client obligations.",
+      "The only listed alternative repeats the selected deterministic approach rather than providing an assessed alternative."
+    ],
+    "numeric_quality_score": null
+  },
+  "comparison_with_run_01": {
+    "business_extra_metadata_defect_resolved": true,
+    "exact_readiness_copy_defect_resolved": false,
+    "new_invalid_numeric_risk_rating": true,
+    "prompt_clarifications_loaded_but_full_behavior_not_verified": true
+  },
+  "milestone_status": {
+    "native_specialist_participation": "independently trace-evidenced in draft",
+    "consolidated_report_acceptance": "rejected",
+    "accepted_report_generated": false,
+    "live_collaboration": "not verified",
+    "broad_quality_evaluation": "not complete; repeated synthetic scenario"
+  },
+  "next_step": "Keep this rejected run unchanged. Design validated contribution handoffs and reference-based deterministic report assembly to remove repeated model copying; preserve explicit insufficient-data rules and require invalid-child failure. Do not loosen the rubric or reconstruct a passing report from rejected records."
+}

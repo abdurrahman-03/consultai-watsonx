@@ -1,0 +1,1558 @@
+{
+  "$defs": {
+    "AiValueAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "ai_advantage_identified",
+            "prefer_simpler_automation",
+            "no_change_recommended",
+            "insufficient_information"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "rationale"
+      ],
+      "title": "AiValueAssessment",
+      "type": "object"
+    },
+    "ArchitectSynthesisV2": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "architect_synthesis.v2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "supplied_facts": {
+          "$ref": "#/$defs/SuppliedFacts"
+        },
+        "granite_findings": {
+          "$ref": "#/$defs/GraniteReferencedFindings"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/Recommendation"
+        },
+        "proposed_requirements": {
+          "items": {
+            "$ref": "#/$defs/ProposedRequirement"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Proposed Requirements",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "missing_information": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "operational_safeguards": {
+          "items": {
+            "$ref": "#/$defs/Safeguard"
+          },
+          "maxItems": 4,
+          "title": "Operational Safeguards",
+          "type": "array"
+        },
+        "kpis": {
+          "items": {
+            "$ref": "#/$defs/Kpi"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Kpis",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "supplied_facts",
+        "granite_findings",
+        "recommendation",
+        "proposed_requirements",
+        "assumptions",
+        "missing_information",
+        "operational_safeguards",
+        "kpis",
+        "limitations"
+      ],
+      "title": "ArchitectSynthesisV2",
+      "type": "object"
+    },
+    "AssessmentRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "assessment_request.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "industry": {
+          "enum": [
+            "Energy and Utilities",
+            "Banking and Finance",
+            "Healthcare",
+            "Retail",
+            "Manufacturing",
+            "Government",
+            "IT",
+            "Logistics",
+            "Other"
+          ],
+          "title": "Industry",
+          "type": "string"
+        },
+        "business_problem": {
+          "maxLength": 6000,
+          "minLength": 10,
+          "pattern": "\\S",
+          "title": "Business Problem",
+          "type": "string"
+        },
+        "desired_outcome": {
+          "maxLength": 3000,
+          "minLength": 3,
+          "pattern": "\\S",
+          "title": "Desired Outcome",
+          "type": "string"
+        },
+        "organization_size": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organization Size"
+        },
+        "existing_technology": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Existing Technology"
+        },
+        "available_data": {
+          "anyOf": [
+            {
+              "maxLength": 5000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Available Data"
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget"
+        },
+        "timeline": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeline"
+        },
+        "regulatory_considerations": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulatory Considerations"
+        },
+        "current_operational_challenges": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Operational Challenges"
+        },
+        "constraints": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constraints"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "schema_version",
+        "industry",
+        "business_problem",
+        "desired_outcome"
+      ],
+      "title": "AssessmentRequest",
+      "type": "object"
+    },
+    "BusinessAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "problem_summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Problem Summary",
+          "type": "string"
+        },
+        "objectives": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "stakeholders": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Stakeholders",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "expected_benefits": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Expected Benefits",
+          "type": "array"
+        },
+        "business_kpis": {
+          "items": {
+            "$ref": "#/$defs/CandidateKpi"
+          },
+          "maxItems": 8,
+          "title": "Business Kpis",
+          "type": "array"
+        },
+        "ai_value_assessment": {
+          "$ref": "#/$defs/AiValueAssessment"
+        }
+      },
+      "required": [
+        "problem_summary",
+        "objectives",
+        "stakeholders",
+        "requirements",
+        "expected_benefits",
+        "business_kpis",
+        "ai_value_assessment"
+      ],
+      "title": "BusinessAnalysis",
+      "type": "object"
+    },
+    "CandidateKpi": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "definition": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Definition",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "null"
+        },
+        "alert_threshold": {
+          "title": "Alert Threshold",
+          "type": "null"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "target",
+        "alert_threshold"
+      ],
+      "title": "CandidateKpi",
+      "type": "object"
+    },
+    "DimensionAssessment": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "type": "null"
+            },
+            "justification": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Justification",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/ReadinessEvidence"
+              },
+              "maxItems": 8,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "missing_information": {
+              "items": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Missing Information",
+              "type": "array"
+            }
+          },
+          "required": [
+            "score",
+            "justification",
+            "evidence",
+            "missing_information"
+          ],
+          "title": "DimensionAssessment",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100
+              ],
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "justification": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Justification",
+              "type": "string"
+            },
+            "evidence": {
+              "contains": {
+                "properties": {
+                  "source_kind": {
+                    "enum": [
+                      "user_statement",
+                      "document",
+                      "system_record"
+                    ]
+                  }
+                },
+                "required": [
+                  "source_kind"
+                ],
+                "type": "object"
+              },
+              "items": {
+                "$ref": "#/$defs/ReadinessEvidence"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "missing_information": {
+              "items": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 0,
+              "title": "Missing Information",
+              "type": "array"
+            }
+          },
+          "required": [
+            "score",
+            "justification",
+            "evidence",
+            "missing_information"
+          ],
+          "title": "DimensionAssessment",
+          "type": "object"
+        }
+      ],
+      "title": "DimensionAssessment"
+    },
+    "GraniteReferencedFindings": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "const": "watsonx.ai",
+          "title": "Source",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^ibm/granite-[a-zA-Z0-9._/-]+$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "invocation_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Invocation Id",
+          "type": "string"
+        },
+        "recommended_approach": {
+          "enum": [
+            "deterministic_automation",
+            "traditional_ml",
+            "generative_ai",
+            "rag",
+            "agentic_ai",
+            "hybrid",
+            "insufficient_information"
+          ],
+          "title": "Recommended Approach",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "feasible",
+            "conditionally_feasible",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/ToolReference"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "model_id",
+        "invocation_id",
+        "recommended_approach",
+        "feasibility",
+        "references"
+      ],
+      "title": "GraniteReferencedFindings",
+      "type": "object"
+    },
+    "Kpi": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "definition": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Definition",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "null"
+        },
+        "alert_threshold": {
+          "title": "Alert Threshold",
+          "type": "null"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "target",
+        "alert_threshold"
+      ],
+      "title": "Kpi",
+      "type": "object"
+    },
+    "ProposedRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "verification": {
+          "const": "proposed_unverified",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "verification"
+      ],
+      "title": "ProposedRequirement",
+      "type": "object"
+    },
+    "ReadinessDimensions": {
+      "additionalProperties": false,
+      "properties": {
+        "business_value": {
+          "$ref": "#/$defs/DimensionAssessment"
+        },
+        "data_readiness": {
+          "$ref": "#/$defs/DimensionAssessment"
+        },
+        "technical_feasibility": {
+          "$ref": "#/$defs/DimensionAssessment"
+        },
+        "organizational_readiness": {
+          "$ref": "#/$defs/DimensionAssessment"
+        },
+        "risk_manageability": {
+          "$ref": "#/$defs/DimensionAssessment"
+        }
+      },
+      "required": [
+        "business_value",
+        "data_readiness",
+        "technical_feasibility",
+        "organizational_readiness",
+        "risk_manageability"
+      ],
+      "title": "ReadinessDimensions",
+      "type": "object"
+    },
+    "ReadinessEvidence": {
+      "additionalProperties": false,
+      "description": "Caller assertions, not retrieved or authenticated source records.",
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "user_statement",
+            "document",
+            "system_record",
+            "model_output"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_kind",
+        "reference",
+        "observation"
+      ],
+      "title": "ReadinessEvidence",
+      "type": "object"
+    },
+    "ReadinessResult": {
+      "additionalProperties": false,
+      "description": "Service output; external results must be recomputed, not trusted by shape.",
+      "properties": {
+        "schema_version": {
+          "const": "readiness_result.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "rubric_version": {
+          "const": "readiness_rubric.v1",
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "interpretation": {
+          "const": "heuristic_decision_support",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "evidence_status": {
+          "const": "caller_supplied_unverified",
+          "title": "Evidence Status",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "insufficient_data"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/ReadinessDimensions"
+        },
+        "weights_percent": {
+          "$ref": "#/$defs/ReadinessWeights"
+        },
+        "scored_weight_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Scored Weight Percent",
+          "type": "integer"
+        },
+        "overall_score": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Overall Score"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rubric_version",
+        "interpretation",
+        "evidence_status",
+        "status",
+        "dimensions",
+        "weights_percent",
+        "scored_weight_percent",
+        "overall_score"
+      ],
+      "title": "ReadinessResult",
+      "type": "object"
+    },
+    "ReadinessWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "business_value": {
+          "const": 25,
+          "title": "Business Value",
+          "type": "integer"
+        },
+        "data_readiness": {
+          "const": 25,
+          "title": "Data Readiness",
+          "type": "integer"
+        },
+        "technical_feasibility": {
+          "const": 20,
+          "title": "Technical Feasibility",
+          "type": "integer"
+        },
+        "organizational_readiness": {
+          "const": 15,
+          "title": "Organizational Readiness",
+          "type": "integer"
+        },
+        "risk_manageability": {
+          "const": 15,
+          "title": "Risk Manageability",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "business_value",
+        "data_readiness",
+        "technical_feasibility",
+        "organizational_readiness",
+        "risk_manageability"
+      ],
+      "title": "ReadinessWeights",
+      "type": "object"
+    },
+    "Recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "approach": {
+          "enum": [
+            "deterministic_automation",
+            "traditional_ml",
+            "generative_ai",
+            "rag",
+            "agentic_ai",
+            "hybrid",
+            "insufficient_information"
+          ],
+          "title": "Approach",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "conditionally_feasible",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "tool_disagreements": {
+          "items": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Tool Disagreements",
+          "type": "array"
+        },
+        "delivery_estimate": {
+          "title": "Delivery Estimate",
+          "type": "null"
+        },
+        "pilot_size": {
+          "title": "Pilot Size",
+          "type": "null"
+        },
+        "execution_schedule": {
+          "title": "Execution Schedule",
+          "type": "null"
+        }
+      },
+      "required": [
+        "approach",
+        "feasibility",
+        "rationale",
+        "conditions",
+        "tool_disagreements",
+        "delivery_estimate",
+        "pilot_size",
+        "execution_schedule"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "ResolvedReference": {
+      "additionalProperties": false,
+      "description": "Derived from retained evidence by Python; never presented as model output.",
+      "properties": {
+        "field": {
+          "enum": [
+            "rationale",
+            "data_requirements",
+            "architecture_components",
+            "technical_kpis",
+            "implementation_steps",
+            "risks",
+            "assumptions",
+            "missing_information",
+            "limitations",
+            "recommended_approach",
+            "feasibility"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Index"
+        },
+        "quote": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "index",
+        "quote"
+      ],
+      "title": "ResolvedReference",
+      "type": "object"
+    },
+    "RiskAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "overall_risk": {
+          "enum": [
+            "unknown",
+            "provisional_low",
+            "provisional_medium",
+            "provisional_high"
+          ],
+          "title": "Overall Risk",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ReadinessEvidence"
+          },
+          "maxItems": 8,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "$ref": "#/$defs/RiskItem"
+          },
+          "maxItems": 16,
+          "title": "Risks",
+          "type": "array"
+        },
+        "human_oversight": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Human Oversight",
+          "type": "array"
+        },
+        "governance_recommendations": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Governance Recommendations",
+          "type": "array"
+        },
+        "formal_compliance_assessment": {
+          "const": "not_performed",
+          "title": "Formal Compliance Assessment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overall_risk",
+        "rationale",
+        "evidence",
+        "risks",
+        "human_oversight",
+        "governance_recommendations",
+        "formal_compliance_assessment"
+      ],
+      "title": "RiskAssessment",
+      "type": "object"
+    },
+    "RiskItem": {
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Risk",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "mitigation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "proposed_owner": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proposed Owner"
+        }
+      },
+      "required": [
+        "risk",
+        "severity",
+        "mitigation",
+        "proposed_owner"
+      ],
+      "title": "RiskItem",
+      "type": "object"
+    },
+    "RoadmapPhase": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Phase",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Objective",
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Tasks",
+          "type": "array"
+        },
+        "deliverables": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Deliverables",
+          "type": "array"
+        },
+        "estimated_duration": {
+          "title": "Estimated Duration",
+          "type": "null"
+        }
+      },
+      "required": [
+        "phase",
+        "objective",
+        "tasks",
+        "deliverables",
+        "estimated_duration"
+      ],
+      "title": "RoadmapPhase",
+      "type": "object"
+    },
+    "Safeguard": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "payment_reconciliation",
+            "duplicate_prevention",
+            "bounded_retries",
+            "failure_handling"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Proposal",
+          "type": "string"
+        },
+        "verification": {
+          "const": "proposed_unverified",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "proposal",
+        "verification"
+      ],
+      "title": "Safeguard",
+      "type": "object"
+    },
+    "SuppliedFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "industry": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Industry",
+          "type": "string"
+        },
+        "business_problem": {
+          "maxLength": 6000,
+          "minLength": 10,
+          "pattern": "\\S",
+          "title": "Business Problem",
+          "type": "string"
+        },
+        "objectives": {
+          "maxLength": 3000,
+          "minLength": 3,
+          "pattern": "\\S",
+          "title": "Objectives",
+          "type": "string"
+        },
+        "available_data": {
+          "maxLength": 5000,
+          "title": "Available Data",
+          "type": "string"
+        },
+        "constraints": {
+          "maxLength": 3000,
+          "title": "Constraints",
+          "type": "string"
+        },
+        "verification": {
+          "const": "user_supplied_unverified",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "industry",
+        "business_problem",
+        "objectives",
+        "available_data",
+        "constraints",
+        "verification"
+      ],
+      "title": "SuppliedFacts",
+      "type": "object"
+    },
+    "TechnicalAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "recommended_approach": {
+          "enum": [
+            "deterministic_automation",
+            "traditional_ml",
+            "generative_ai",
+            "rag",
+            "agentic_ai",
+            "hybrid",
+            "insufficient_information",
+            "no_change"
+          ],
+          "title": "Recommended Approach",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "conditionally_feasible",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "alternative_approaches": {
+          "items": {
+            "enum": [
+              "deterministic_automation",
+              "traditional_ml",
+              "generative_ai",
+              "rag",
+              "agentic_ai",
+              "hybrid",
+              "insufficient_information",
+              "no_change"
+            ],
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Alternative Approaches",
+          "type": "array"
+        },
+        "data_requirements": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Data Requirements",
+          "type": "array"
+        },
+        "recommended_technologies": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Recommended Technologies",
+          "type": "array"
+        },
+        "architecture_components": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Architecture Components",
+          "type": "array"
+        },
+        "technical_kpis": {
+          "items": {
+            "$ref": "#/$defs/CandidateKpi"
+          },
+          "maxItems": 8,
+          "title": "Technical Kpis",
+          "type": "array"
+        },
+        "implementation_complexity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "title": "Implementation Complexity",
+          "type": "string"
+        },
+        "architect_disagreements": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Architect Disagreements",
+          "type": "array"
+        },
+        "architect_synthesis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArchitectSynthesisV2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recommended_approach",
+        "feasibility",
+        "rationale",
+        "conditions",
+        "alternative_approaches",
+        "data_requirements",
+        "recommended_technologies",
+        "architecture_components",
+        "technical_kpis",
+        "implementation_complexity",
+        "architect_disagreements",
+        "architect_synthesis"
+      ],
+      "title": "TechnicalAssessment",
+      "type": "object"
+    },
+    "ToolReference": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "rationale",
+            "data_requirements",
+            "architecture_components",
+            "technical_kpis",
+            "implementation_steps",
+            "risks",
+            "assumptions",
+            "missing_information",
+            "limitations",
+            "recommended_approach",
+            "feasibility"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Index"
+        }
+      },
+      "required": [
+        "field",
+        "index"
+      ],
+      "title": "ToolReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assessment_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Assessment Id",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/AssessmentRequest"
+    },
+    "ai_readiness": {
+      "$ref": "#/$defs/ReadinessResult"
+    },
+    "architect_references": {
+      "items": {
+        "$ref": "#/$defs/ResolvedReference"
+      },
+      "maxItems": 3,
+      "title": "Architect References",
+      "type": "array"
+    },
+    "report_status": {
+      "const": "draft_requires_human_review",
+      "title": "Report Status",
+      "type": "string"
+    },
+    "evidence_status": {
+      "const": "advisory_unverified",
+      "title": "Evidence Status",
+      "type": "string"
+    },
+    "execution_verification": {
+      "const": "not_established_by_contract_validation",
+      "title": "Execution Verification",
+      "type": "string"
+    },
+    "executive_summary": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Executive Summary",
+      "type": "string"
+    },
+    "business_analysis": {
+      "$ref": "#/$defs/BusinessAnalysis"
+    },
+    "technical_assessment": {
+      "$ref": "#/$defs/TechnicalAssessment"
+    },
+    "risk_assessment": {
+      "$ref": "#/$defs/RiskAssessment"
+    },
+    "implementation_roadmap": {
+      "items": {
+        "$ref": "#/$defs/RoadmapPhase"
+      },
+      "maxItems": 8,
+      "title": "Implementation Roadmap",
+      "type": "array"
+    },
+    "recommendations": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "assessment_report.v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "assessment_id",
+    "request",
+    "ai_readiness",
+    "architect_references",
+    "report_status",
+    "evidence_status",
+    "execution_verification",
+    "executive_summary",
+    "business_analysis",
+    "technical_assessment",
+    "risk_assessment",
+    "implementation_roadmap",
+    "recommendations",
+    "assumptions",
+    "missing_information",
+    "limitations",
+    "schema_version"
+  ],
+  "title": "AssessmentReport",
+  "type": "object"
+}

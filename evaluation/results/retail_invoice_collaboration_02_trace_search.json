@@ -1,0 +1,24 @@
+{
+  "operation": "read_only_trace_metadata_search",
+  "environment": "consultai-eu-de",
+  "start_time": "2026-11-25T16:14:37.535353Z",
+  "end_time": "2026-11-25T20:14:37.535353Z",
+  "limit": 20,
+  "inference_performed": false,
+  "status": "success",
+  "total_count": 14,
+  "matching_lead_traces": [
+    {
+      "trace_id": "2f281f460f84a801a1b07638f79464fe",
+      "timestamp": "2026-11-25T20:09:23.821Z",
+      "session_id": "57982569-b4a0-44b2-9bad-0ad0a6bdda0f",
+      "agent_name": "lead_consultant"
+    },
+    {
+      "trace_id": "a653ba2c2c5b66d641ecf943d1fd533b",
+      "timestamp": "2026-11-25T19:42:07.962Z",
+      "session_id": "ee825577-c7f8-48c0-a65f-5039c6076238",
+      "agent_name": "lead_consultant"
+    }
+  ]
+}

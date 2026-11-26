@@ -1,0 +1,120 @@
+{
+  "schema_version": "architect_synthesis.v2",
+  "supplied_facts": {
+    "industry": "Retail",
+    "business_problem": "Staff manually email customers seven days after an invoice becomes overdue.",
+    "objectives": "Reduce manual work involved in sending invoice reminders.",
+    "available_data": "Invoice dates, payment status and customer email addresses. The availability of explicit due dates or payment terms has not been verified.",
+    "constraints": "",
+    "verification": "user_supplied_unverified"
+  },
+  "granite_findings": {
+    "source": "watsonx.ai",
+    "model_id": "ibm/granite-4-h-small",
+    "invocation_id": "967fbc10-0c0a-4738-b6b6-cb94f1d73c8d",
+    "recommended_approach": "deterministic_automation",
+    "feasibility": "feasible",
+    "references": [
+      {
+        "field": "recommended_approach",
+        "index": null
+      },
+      {
+        "field": "feasibility",
+        "index": null
+      },
+      {
+        "field": "missing_information",
+        "index": 0
+      }
+    ]
+  },
+  "recommendation": {
+    "approach": "deterministic_automation",
+    "feasibility": "conditionally_feasible",
+    "rationale": "Granite indicates the workflow can be automated with deterministic logic and deems it feasible. However, confirmation of due‑date/payment‑term fields, timezone, and the existing email service is required before implementation, making the approach conditionally feasible.",
+    "conditions": [
+      "Explicit confirmation that due‑date or payment‑term fields are available in the invoice data source",
+      "Confirmation of the business timezone for scheduling reminders",
+      "Identification of the existing email sending service or API to be reused"
+    ],
+    "tool_disagreements": [
+      "Granite marked the overall feasibility as \"feasible\" while the required due‑date/payment‑term confirmation and timezone clarification are missing; we adjust to \"conditionally_feasible\" pending those confirmations."
+    ],
+    "delivery_estimate": null,
+    "pilot_size": null,
+    "execution_schedule": null
+  },
+  "proposed_requirements": [
+    {
+      "description": "Access to invoice data including dates, payment status, customer email, and due dates or payment terms.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Scheduling infrastructure capable of running a daily job in the business timezone.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "description": "Integration with the organization's existing email sending service or API.",
+      "verification": "proposed_unverified"
+    }
+  ],
+  "assumptions": [
+    "Due dates can be derived from invoice dates if not explicitly stored.",
+    "Customer email addresses are accurate and current.",
+    "The business operates in a single primary timezone."
+  ],
+  "missing_information": [
+    "Explicit confirmation of due dates or payment‑term field availability in the invoice data",
+    "Business timezone for scheduling reminder triggers",
+    "Specific email sending service or API currently used by the organization",
+    "Communication policy regarding number of reminder attempts and escalation"
+  ],
+  "operational_safeguards": [
+    {
+      "kind": "payment_reconciliation",
+      "proposal": "Before sending a reminder, verify the current payment status and check for any disputes or partial payments to avoid unnecessary reminders.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "duplicate_prevention",
+      "proposal": "Record each reminder sent per invoice and enforce a rule that only one reminder is sent for the seven‑day trigger.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "bounded_retries",
+      "proposal": "Implement a limited retry mechanism for transient email delivery failures, with retry attempts pending policy confirmation.",
+      "verification": "proposed_unverified"
+    },
+    {
+      "kind": "failure_handling",
+      "proposal": "Log any email send failures, flag them for manual review, and optionally trigger an escalation workflow.",
+      "verification": "proposed_unverified"
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Automation coverage",
+      "definition": "Percentage of overdue invoices for which a reminder is sent automatically versus manually.",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Reminder latency",
+      "definition": "Time elapsed between the seven‑day trigger point and the actual sending of the reminder email.",
+      "target": null,
+      "alert_threshold": null
+    },
+    {
+      "name": "Email send error rate",
+      "definition": "Proportion of reminder emails that fail to send or bounce.",
+      "target": null,
+      "alert_threshold": null
+    }
+  ],
+  "limitations": [
+    "Granite assessment is advisory and does not verify data quality, existing system compatibility, or production readiness.",
+    "The approach assumes simple overdue logic and may need extensions for partial payments, disputes, or multi‑timezone operations.",
+    "No guarantee that inbox‑delivery telemetry is available; KPI measurement may rely on email service bounce/reject logs."
+  ]
+}

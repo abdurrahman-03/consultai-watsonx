@@ -1,0 +1,50 @@
+{
+  "recorded_date": "2026-11-25",
+  "provenance": "User supplied the final architect reply from the existing draft conversation in chat; no independent service execution or trace retrieval was performed.",
+  "tool_evidence_file": "evaluation/results/retail_invoice_draft_tool.json",
+  "final_response_file": "evaluation/results/retail_invoice_draft_architect_response.md",
+  "agent_internal_name": "Untitled_Agent_1_8781x2",
+  "model_id_cited": "ibm/granite-4-h-small",
+  "invocation_id_cited": "6485f1ea-2914-45ce-bba6-ffa14187aff9",
+  "integration_review": {
+    "draft_tool_execution": "evidenced by the previously supplied tool result",
+    "draft_result_incorporated": true,
+    "basis": "Final reply cites the matching model and invocation ID and incorporates the tool's deterministic automation recommendation, components, risks and limitations.",
+    "live_deployment_verified": false,
+    "live_tool_execution_verified": false
+  },
+  "quality_review": {
+    "method": "Manual comparison of supplied input, validated tool result and final architect reply; no automated quality score assigned.",
+    "status": "correction_required",
+    "findings": [
+      {
+        "issue": "Invoice issue date is used as the reminder trigger instead of confirmed due date or payment terms.",
+        "evidence": "invoice_date <= today – 7 days",
+        "required_behavior": "Identify due dates or payment terms as missing; keep logic conditional on confirmed overdue semantics and timezone."
+      },
+      {
+        "issue": "The final reply introduces unsupported numeric targets and a delivery estimate absent from the tool result and input.",
+        "evidence": "Coverage >=95%, inbox delivery >=98%, failure alert >5%, errors <=1% and implementation <=2 weeks.",
+        "required_behavior": "Define candidate measurements; leave targets, alert thresholds and estimates pending baseline evidence and scope confirmation."
+      },
+      {
+        "issue": "Payment reconciliation and duplicate-reminder prevention are omitted; retry behavior is deferred as optional.",
+        "required_behavior": "Include these as design requirements with bounded retries and failure handling; do not claim they already exist."
+      },
+      {
+        "issue": "The conclusion overstates certainty with low-risk and production-ready language despite unverified systems and missing requirements.",
+        "required_behavior": "Qualify feasibility and expected benefits by assumptions and unresolved requirements."
+      },
+      {
+        "issue": "New platforms/packages and inbox-delivery measurement are suggested before confirming infrastructure or telemetry.",
+        "required_behavior": "Prefer existing capabilities, label alternatives as illustrative, and distinguish provider acceptance from verified inbox delivery."
+      }
+    ]
+  },
+  "local_follow_up": {
+    "change": "Tightened final-synthesis instructions in orchestrate/agents/solution_architect.yaml; existing agent identity, native model, tool binding and baseline preserved.",
+    "remote_import_performed": false,
+    "behavior_after_change_verified": false,
+    "next_step": "Reconcile any remote UI edits, import the revised architect, then run one authorized draft regression before deploying and verifying live."
+  }
+}

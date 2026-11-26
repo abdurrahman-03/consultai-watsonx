@@ -1,0 +1,101 @@
+{
+  "schema_version": "risk_analysis.v1",
+  "risk_assessment": {
+    "overall_risk": "unknown",
+    "rationale": "The intake describes a manual reminder process with limited data about due‑date calculation, ownership, and control mechanisms. Without concrete evidence of implemented safeguards, the severity and mitigation of identified risks cannot be confidently determined.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "intake/business_problem",
+        "observation": "Staff manually email customers seven days after an invoice becomes overdue."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "intake/desired_outcome",
+        "observation": "Goal is to reduce manual reminder work."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "intake/available_data",
+        "observation": "Invoice dates, payment status and customer email addresses are available; due‑date fields and payment‑term rules have not been confirmed."
+      },
+      {
+        "source_kind": "user_statement",
+        "reference": "intake/constraints",
+        "observation": "Human oversight must be retained; invoice becomes overdue after its due date; send one reminder seven days later; invoice issue date alone cannot establish due date."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Inaccurate due‑date calculation could trigger reminders before or after the appropriate time.",
+        "severity": "medium",
+        "mitigation": "Validate due‑date logic against contract terms before automating; retain human review of generated reminder schedule.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Sending reminders to incorrect email addresses may breach privacy or cause customer annoyance.",
+        "severity": "medium",
+        "mitigation": "Implement email address verification and allow opt‑out; log all outbound messages for audit.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Automated reminders could be sent repeatedly if payment status updates are delayed or missing.",
+        "severity": "medium",
+        "mitigation": "Check real‑time payment status before each send and enforce idempotency checks.",
+        "proposed_owner": null
+      },
+      {
+        "risk": "Residual reliance on manual steps may lead to incomplete coverage or human error.",
+        "severity": "low",
+        "mitigation": "Define clear hand‑off procedures and monitor reminder completion rates.",
+        "proposed_owner": null
+      }
+    ],
+    "human_oversight": [
+      "Require a designated reviewer to approve each batch of generated reminder schedules before dispatch.",
+      "Provide a UI for staff to view, edit, or cancel pending reminders."
+    ],
+    "governance_recommendations": [
+      "Document and formalize due‑date calculation rules, including payment‑term variations.",
+      "Establish ownership for reminder workflow (e.g., Finance Operations lead).",
+      "Define incident response for mis‑sent or duplicate reminders.",
+      "Implement audit logging of reminder generation, approval, and transmission."
+    ],
+    "formal_compliance_assessment": "not_performed"
+  },
+  "risk_manageability": {
+    "score": null,
+    "justification": "Material information required to assess manageability is missing, including identified risk owners, implemented controls, testing evidence, and confirmation of human‑oversight processes.",
+    "evidence": [
+      {
+        "source_kind": "user_statement",
+        "reference": "intake/constraints",
+        "observation": "Human oversight must be retained but no specific oversight mechanism or owner is defined."
+      }
+    ],
+    "missing_information": [
+      "Who is the accountable owner for the reminder workflow and risk mitigation?",
+      "What concrete controls (e.g., due‑date validation, email verification, idempotency checks) have been implemented and tested?",
+      "Evidence of pilot or operational testing of the automated reminder process.",
+      "Details of incident handling procedures for mis‑sent reminders.",
+      "Confirmation of how human oversight will be exercised (approval UI, review cadence, etc.).",
+      "Verification of data quality and completeness for due‑date fields and payment‑term rules."
+    ]
+  },
+  "assumptions": [
+    "The proposed automation will replace the current manual emailing process.",
+    "Available data will be sufficient to compute due dates once payment‑term rules are clarified.",
+    "Human oversight will be integrated as a review step before reminders are sent."
+  ],
+  "missing_information": [
+    "Exact payment‑term rules and how they map to due dates.",
+    "Confirmed data quality and coverage for invoice issue dates and payment status.",
+    "Designated stakeholders and owners for each identified risk.",
+    "Specific technical implementation details (e.g., system used for scheduling, email service).",
+    "Testing results or pilot outcomes demonstrating control effectiveness."
+  ],
+  "limitations": [
+    "Analysis relies solely on the intake text; no concrete system records, documents, or validated test results were provided.",
+    "Model‑output summaries from the business analyst and architect were not supplied, so their findings could not be incorporated as evidence."
+  ]
+}
