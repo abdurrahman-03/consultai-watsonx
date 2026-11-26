@@ -35,9 +35,12 @@ remain separate from explicitly documented publication copies.
 
 - New folder/repository: `consultai-watsonx`, with an independent initial commit
   and origin `https://github.com/abdurrahman-03/consultai-watsonx.git`.
-  Public visibility was requested. Remote creation/push needs authenticated
-  GitHub access; no CLI, connected plugin or usable Git credential was available
-  during preparation, and browser access was unavailable. No push is claimed.
+  The owner created the public GitHub repository on 26 November 2026. After
+  verifying that the remote was empty, the prepared `main` branch was pushed
+  successfully and configured to track `origin/main`. A subsequent remote read
+  matched the local commit exactly. The published history starts fresh and
+  contains no commits from the original checkout. Git authentication succeeded
+  when the push ran with the required network/filesystem sandbox access.
 - Personal CV, master brief, implementation journal, interview preparation,
   credentials, environments, build output and private captures are excluded.
 - Public README, setup, agent instructions and demo are self-contained. Manifests,
